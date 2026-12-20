@@ -1798,18 +1798,34 @@
         }
       }
     },
-    "qibla_turn_hint" : {
+    "qibla_turn_left %lld" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "استدر حتى يشير السهم إلى الكعبة"
+            "value" : "استدر يسارًا %lld°"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn until the arrow points to the Kaaba"
+            "value" : "Turn left %lld°"
+          }
+        }
+      }
+    },
+    "qibla_turn_right %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استدر يمينًا %lld°"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn right %lld°"
           }
         }
       }

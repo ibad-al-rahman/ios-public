@@ -29,9 +29,28 @@ struct QiblaFeature {
         var heading: Double?
 
         var isFacingQibla: Bool {
-            guard let qiblaDirection, let heading else { return false }
-            return abs((qiblaDirection - heading).remainder(dividingBy: 360)) <= Self.alignmentTolerance
+            guard let offset = qiblaOffset else { return false }
+            return abs(offset) <= Self.alignmentTolerance
         }
+
+        /// Which way to turn, and by how much, to face the Qibla along the shortest arc.
+        /// `nil` when already facing it or while the direction or heading is unknown.
+        var turnDirection: TurnDirection? {
+            guard let offset = qiblaOffset, abs(offset) > Self.alignmentTolerance else { return nil }
+            let degrees = Int(abs(offset).rounded())
+            return offset > 0 ? .right(degrees: degrees) : .left(degrees: degrees)
+        }
+
+        /// Signed angle from the heading to the Qibla in (-180°, 180°]; positive is clockwise.
+        private var qiblaOffset: Double? {
+            guard let qiblaDirection, let heading else { return nil }
+            return (qiblaDirection - heading).remainder(dividingBy: 360)
+        }
+    }
+
+    enum TurnDirection: Equatable {
+        case left(degrees: Int)
+        case right(degrees: Int)
     }
 
     enum Action: BaseAction {

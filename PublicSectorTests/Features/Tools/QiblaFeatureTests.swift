@@ -94,4 +94,20 @@ struct QiblaFeatureTests {
         #expect(!QiblaFeature.State(qiblaDirection: 137, heading: 143).isFacingQibla)
         #expect(!QiblaFeature.State(qiblaDirection: 137, heading: nil).isFacingQibla)
     }
+
+    @Test
+    func turnDirectionTakesTheShortestWay() {
+        #expect(QiblaFeature.State(qiblaDirection: 137, heading: 95).turnDirection == .right(degrees: 42))
+        #expect(QiblaFeature.State(qiblaDirection: 137, heading: 180).turnDirection == .left(degrees: 43))
+        // Across north: from 350° the Qibla at 10° is 20° to the right, not 340° to the left.
+        #expect(QiblaFeature.State(qiblaDirection: 10, heading: 350).turnDirection == .right(degrees: 20))
+        #expect(QiblaFeature.State(qiblaDirection: 350, heading: 730).turnDirection == .left(degrees: 20))
+    }
+
+    @Test
+    func turnDirectionIsNilWhenFacingOrUnknown() {
+        #expect(QiblaFeature.State(qiblaDirection: 137, heading: 140).turnDirection == nil)
+        #expect(QiblaFeature.State(qiblaDirection: 137, heading: nil).turnDirection == nil)
+        #expect(QiblaFeature.State(qiblaDirection: nil, heading: 90).turnDirection == nil)
+    }
 }
