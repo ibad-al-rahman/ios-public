@@ -1,6 +1,7 @@
 // The Swift Programming Language
 // https://docs.swift.org/swift-book
 
+import Combine
 import Miqat
 import Dependencies
 import DependenciesMacros
@@ -38,6 +39,15 @@ public struct MiqatService: Sendable {
     /// The last astronomical configuration the user set, retained across toggles to precomputed.
     /// `nil` if the user has never configured an astronomical method.
     public var getRetainedAstronomicalConfig: @Sendable () -> AstronomicalConfig? = { nil }
+
+    /// Moves the persisted astronomical coordinates (active and retained config) to `coordinates`.
+    /// Returns `false`, leaving storage untouched, when the method is precomputed or the move is too
+    /// small to matter (see `Miqat.Coordinates.relocationThresholdMeters`).
+    public var relocate: @Sendable (_ coordinates: Miqat.Coordinates) -> Bool = { _ in false }
+
+    /// Emits whenever the persisted calculation method changes, including changes written by the
+    /// widget or by a background location sync, so open screens can recompute.
+    public var calculationMethodChanges: @Sendable () -> AsyncStream<Void> = { .finished }
 }
 
 extension MiqatService: DependencyKey {
@@ -76,6 +86,26 @@ extension MiqatService: DependencyKey {
             getRetainedAstronomicalConfig: {
                 @Shared(.retainedAstronomicalConfig) var config
                 return config
+            },
+            relocate: { coordinates in
+                @Shared(.calculationMethod) var method
+                guard var config = method.asAstronomical,
+                      config.coordinates.distance(to: coordinates) >= Miqat.Coordinates.relocationThresholdMeters
+                else { return false }
+                config.coordinates = coordinates
+                $method.withLock { $0 = .astronomical(config) }
+                @Shared(.retainedAstronomicalConfig) var retained
+                $retained.withLock { $0 = config }
+                return true
+            },
+            calculationMethodChanges: {
+                AsyncStream { continuation in
+                    @SharedReader(.calculationMethod) var method
+                    let cancellable = UncheckedSendable(
+                        $method.publisher.dropFirst().sink { _ in continuation.yield() }
+                    )
+                    continuation.onTermination = { _ in cancellable.value.cancel() }
+                }
             }
         )
     }

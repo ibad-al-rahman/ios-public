@@ -36,19 +36,46 @@ struct CalculationMethodSelectionView: View {
                 LocationSearchView(store: store)
             }
         }
+        .alert($store.scope(
+            state: \.destination?.alert,
+            action: \.dependent.destination.alert
+        ))
     }
 
     private var locationSection: some View {
         Section {
-            if let location = store.selectedLocation?.name {
-                NavigationRowView("location", badge: location, systemName: "location")
+            Toggle(isOn: Binding(
+                get: { store.useCurrentLocation },
+                set: { store.send(.view(.useCurrentLocationToggled($0))) }
+            )) {
+                HStack(spacing: Spacing.small) {
+                    Label("use_current_location", systemImage: "location.fill")
+                    if store.isLocating {
+                        ProgressView()
+                    }
+                }
+            }
+            .disabled(store.isLocating)
+
+            if store.useCurrentLocation {
+                LabeledContent("current_location") {
+                    if let name = store.currentLocationName {
+                        Text(name)
+                    } else {
+                        ProgressView()
+                    }
+                }
+            } else if let location = store.selectedLocation?.name {
+                NavigationRowView("location", badge: location, systemName: "mappin.and.ellipse")
                     .onTapGesture { store.send(.view(.locationSearchTapped)) }
             } else {
-                NavigationRowView("location", systemName: "location")
+                NavigationRowView("location", systemName: "mappin.and.ellipse")
                     .onTapGesture { store.send(.view(.locationSearchTapped)) }
             }
         } footer: {
-            if !store.isAstronomicalConfigurable {
+            if store.useCurrentLocation {
+                Text("use_current_location_footer")
+            } else if !store.isAstronomicalConfigurable {
                 Text("select_location_first")
             }
         }

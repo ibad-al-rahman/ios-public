@@ -53,6 +53,7 @@ struct WeeklyPrayerTimesFeature {
         @CasePathable
         enum ReducerAction {
             case shareImageRendered(UIImage)
+            case calculationMethodChanged
         }
 
         @CasePathable
@@ -67,6 +68,10 @@ struct WeeklyPrayerTimesFeature {
         Reduce { state, action in
             switch action {
             case .view(.onAppear):
+                fillWeek(state: &state)
+                return observeCalculationMethod()
+
+            case .reducer(.calculationMethodChanged):
                 fillWeek(state: &state)
                 return .none
 
@@ -95,6 +100,20 @@ struct WeeklyPrayerTimesFeature {
                 return .none
             }
         }
+    }
+
+    private enum CancelID {
+        case calculationMethodChanges
+    }
+
+    /// Recomputes when the method changes while the screen is up (e.g. the device location moved).
+    private func observeCalculationMethod() -> Effect<Action> {
+        .run { send in
+            for await _ in miqatService.calculationMethodChanges() {
+                await send(.reducer(.calculationMethodChanged))
+            }
+        }
+        .cancellable(id: CancelID.calculationMethodChanges, cancelInFlight: true)
     }
 
     private func fillWeek(state: inout State) {

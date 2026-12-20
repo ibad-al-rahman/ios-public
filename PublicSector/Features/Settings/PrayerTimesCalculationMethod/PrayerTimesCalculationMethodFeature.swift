@@ -13,6 +13,7 @@ struct PrayerTimesCalculationMethodFeature {
     @Dependency(\.miqatService) private var miqatService
     @Dependency(\.prayerTimesNotificationScheduler.scheduleNotifications) private var scheduleNotifications
     @Dependency(\.widgetReloader.reloadAll) private var reloadWidgets
+    @Dependency(\.currentLocation) private var currentLocation
 
     enum CalculationMethod: Equatable, CaseIterable, Identifiable {
         case astronomical
@@ -147,6 +148,8 @@ struct PrayerTimesCalculationMethodFeature {
         miqatService.setCalculationMethod(method)
         hydrate(state: &state)
         return .run { _ in
+            // The retained config holds the last location fix; move it to where the user is now.
+            _ = await miqatService.syncWithCurrentLocation(using: currentLocation)
             await scheduleNotifications()
             reloadWidgets()
         }

@@ -52,3 +52,14 @@ extension SharedKey where Self == FileStorageKey<AstronomicalConfig?>.Default {
         ]
     }
 }
+
+extension SharedKey where Self == FileStorageKey<Bool>.Default {
+    /// Whether astronomical prayer times follow the device location instead of the manually selected
+    /// one. Shared with the widget so it refreshes the location on its own timeline reloads.
+    public static var useCurrentLocation: Self {
+        Self[
+            .fileStorage(.miqatAppGroup("miqatUseCurrentLocation.json")),
+            default: false
+        ]
+    }
+}

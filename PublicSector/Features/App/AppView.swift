@@ -10,6 +10,7 @@ import IbadRemoteConfig
 import SwiftUI
 
 struct AppView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @Bindable var store: StoreOf<AppFeature>
 
     var body: some View {
@@ -18,6 +19,11 @@ struct AppView: View {
                 view.environment(\.colorScheme, colorScheme)
             }
             .onAppear { store.send(.onAppear) }
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active {
+                    store.send(.sceneDidBecomeActive)
+                }
+            }
     }
 
     var content: some View {
