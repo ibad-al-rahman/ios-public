@@ -17,10 +17,6 @@ struct AppFeature {
     @Dependency(\.miqatService) private var miqatService
     @Dependency(\.currentLocation) private var currentLocation
 
-    private enum CancelID {
-        case currentLocationSync
-    }
-
     enum Tab {
         case prayerTimes
         case tools
@@ -121,12 +117,18 @@ struct AppFeature {
 
     /// Follows the device location when the user opted in, so prayer times, notifications and
     /// widgets stay correct for travellers without revisiting settings.
+    ///
+    /// Not cancellable: overlapping syncs (launch fires both `onAppear` and `sceneDidBecomeActive`)
+    /// share one location request, and cancelling one after it relocated would skip its reschedule.
     private func syncCurrentLocation() -> Effect<Action> {
         .run { _ in
-            guard await miqatService.syncWithCurrentLocation(using: currentLocation) else { return }
+            @Shared(.useCurrentLocation) var useCurrentLocation
+            guard useCurrentLocation else { return }
+            let moved = await miqatService.syncWithCurrentLocation(using: currentLocation)
+            // Reschedule even without a move here: a widget may have already relocated the
+            // coordinates, and notifications can only be scheduled from the app.
             await scheduleNotifications()
-            reloadWidgets()
+            if moved { reloadWidgets() }
         }
-        .cancellable(id: CancelID.currentLocationSync, cancelInFlight: true)
     }
 }

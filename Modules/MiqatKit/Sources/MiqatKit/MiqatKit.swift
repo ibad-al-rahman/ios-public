@@ -89,17 +89,23 @@ extension MiqatService: DependencyKey {
             },
             relocate: { coordinates in
                 @Shared(.calculationMethod) var method
-                guard var config = method.asAstronomical,
-                      config.coordinates.distance(to: coordinates) >= Miqat.Coordinates.relocationThresholdMeters
-                else { return false }
-                config.coordinates = coordinates
-                $method.withLock { $0 = .astronomical(config) }
                 @Shared(.retainedAstronomicalConfig) var retained
-                $retained.withLock { $0 = config }
+                // Change only the coordinates, inside the lock, so a concurrent edit to the method,
+                // madhab or offsets isn't overwritten with a stale copy.
+                let moved = $method.withLock { method in
+                    guard var config = method.asAstronomical,
+                          config.coordinates.distance(to: coordinates) >= Miqat.Coordinates.relocationThresholdMeters
+                    else { return false }
+                    config.coordinates = coordinates
+                    method = .astronomical(config)
+                    return true
+                }
+                guard moved else { return false }
+                $retained.withLock { $0?.coordinates = coordinates }
                 return true
             },
             calculationMethodChanges: {
-                AsyncStream { continuation in
+                AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
                     @SharedReader(.calculationMethod) var method
                     let cancellable = UncheckedSendable(
                         $method.publisher.dropFirst().sink { _ in continuation.yield() }

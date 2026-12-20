@@ -45,21 +45,25 @@ struct AppFeatureCurrentLocationTests {
     }
 
     @Test
-    func becomingActiveWithoutMeaningfulMoveLeavesDependentsAlone() async {
+    func becomingActiveWithoutMeaningfulMoveReschedulesButKeepsWidgets() async {
         @Shared(.useCurrentLocation) var useCurrentLocation
         $useCurrentLocation.withLock { $0 = true }
 
+        let notificationsScheduled = LockIsolated(false)
         let store = TestStore(initialState: AppFeature.State()) {
             AppFeature()
         } withDependencies: {
             $0.currentLocation.currentCoordinates = { Self.istanbul }
             $0.miqatService.getCalculationMethod = { Self.astronomical }
             $0.miqatService.relocate = { _ in false }
+            $0.prayerTimesNotificationScheduler.scheduleNotifications = { notificationsScheduled.setValue(true) }
         }
 
-        // Unimplemented scheduler/reloader endpoints fail the test if they are called.
+        // The unimplemented widget reloader fails the test if it is called.
         await store.send(.view(.sceneDidBecomeActive))
         await store.finish()
+
+        #expect(notificationsScheduled.value)
     }
 
     @Test

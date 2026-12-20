@@ -33,8 +33,7 @@ public enum CurrentLocationError: Error, Equatable {
 }
 
 /// One-shot access to the device location, used to keep astronomical prayer times following the
-/// user when they opt into "use current location". Lives in MiqatKit so the app and the widget
-/// extension share it.
+/// user when they opt into "use current location".
 @DependencyClient
 public struct CurrentLocationClient: Sendable {
     /// The current location access, prompting for when-in-use access first if it hasn't been decided.
