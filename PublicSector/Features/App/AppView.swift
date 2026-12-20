@@ -23,8 +23,8 @@ struct AppView: View {
     var content: some View {
         TabView(selection: $store.selectedTab) {
             prayerTimesScreen
-            eventsScreen
-                .featureFlagged(.eventsScreen)
+            toolsScreen
+                .featureFlagged(oneOf: .eventsScreen, .qiblaScreen)
             adhkarScreen
                 .featureFlagged(.adhkarScreen)
             settingsScreen
@@ -46,20 +46,18 @@ struct AppView: View {
         .tag(AppFeature.Tab.prayerTimes)
     }
 
-    var eventsScreen: some View {
-        NavigationStack {
-            EventsView(store: store.scope(
-                state: \.events,
-                action: \.dependent.events
-            ))
-        }
+    var toolsScreen: some View {
+        ToolsView(store: store.scope(
+            state: \.tools,
+            action: \.dependent.tools
+        ))
         .tabItem {
             Label(
-                AppFeature.Tab.events.localizedStringKey,
-                systemImage: "calendar.badge.clock"
+                AppFeature.Tab.tools.localizedStringKey,
+                systemImage: "square.grid.2x2"
             )
         }
-        .tag(AppFeature.Tab.events)
+        .tag(AppFeature.Tab.tools)
     }
 
     var adhkarScreen: some View {
@@ -95,7 +93,7 @@ extension AppFeature.Tab {
     var localizedStringKey: LocalizedStringKey {
         switch self {
         case .prayerTimes: "prayer_times"
-        case .events: "events"
+        case .tools: "tools"
         case .settings: "settings"
         case .adhkar: "adhkar"
         }

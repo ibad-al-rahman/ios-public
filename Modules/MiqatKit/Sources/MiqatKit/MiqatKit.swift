@@ -22,6 +22,9 @@ public struct MiqatService: Sendable {
 
     public var getIslamicEvents: @Sendable (_ year: Int) -> [MiqatEventOccurrence] = { _ in [] }
 
+    /// Direction of the Qibla from the given coordinates, in degrees clockwise from true north.
+    public var qiblaDirection: @Sendable (_ latitude: Double, _ longitude: Double) -> Double = { _, _ in 0 }
+
     /// Persists the calculation method to the shared App Group container. Subsequent
     /// `getMiqatData` calls (in both the app and the widget) use the new method.
     ///
@@ -49,6 +52,13 @@ extension MiqatService: DependencyKey {
             },
             getIslamicEvents: { year in
                 Miqat.eventsForGregorianYear(gregorianYear: Int32(year)).map(MiqatEventOccurrence.init)
+            },
+            qiblaDirection: { latitude, longitude in
+                Miqat.qiblahDirection(coordinates: Coordinates(
+                    latitude: latitude,
+                    longitude: longitude,
+                    elevation: 0
+                ))
             },
             setCalculationMethod: { method in
                 @Shared(.calculationMethod) var stored
