@@ -41,7 +41,7 @@ struct QiblaFeature {
             return offset > 0 ? .right(degrees: degrees) : .left(degrees: degrees)
         }
 
-        /// Signed angle from the heading to the Qibla in (-180°, 180°]; positive is clockwise.
+        /// Signed angle from the heading to the Qibla, within ±180°; positive is clockwise.
         private var qiblaOffset: Double? {
             guard let qiblaDirection, let heading else { return nil }
             return (qiblaDirection - heading).remainder(dividingBy: 360)

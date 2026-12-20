@@ -174,6 +174,7 @@ struct CalculationMethodSelectionFeatureTests {
         dependencies.miqatService.getRetainedAstronomicalConfig = { nil }
         dependencies.miqatService.getCalculationMethod = { .default }
         dependencies.miqatService.previewMiqatData = MiqatService.liveValue.previewMiqatData
+        dependencies.miqatService.calculationMethodChanges = { .finished }
         dependencies.prayerTimesNotificationScheduler.scheduleNotifications = {}
         dependencies.widgetReloader.reloadAll = {}
     }

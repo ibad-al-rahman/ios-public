@@ -92,6 +92,7 @@ struct CalculationMethodSelectionFeature {
             case locationAccessDenied
             case currentLocationResponse(Result<Miqat.Coordinates, any Error>)
             case placeNameResolved(String?)
+            case calculationMethodChanged
         }
 
         @CasePathable
@@ -110,7 +111,20 @@ struct CalculationMethodSelectionFeature {
             case .view(.onAppear):
                 hydrate(state: &state)
                 refreshPreview(state: &state)
-                guard state.useCurrentLocation, let coordinates = state.currentCoordinates else { return .none }
+                let observe = observeCalculationMethod()
+                guard state.useCurrentLocation, let coordinates = state.currentCoordinates else { return observe }
+                return .merge(observe, resolvePlaceName(coordinates))
+
+            case .reducer(.calculationMethodChanged):
+                // A foreground or widget sync may move the coordinates while this screen is open;
+                // pick them up so a later edit here doesn't persist the older ones.
+                guard state.useCurrentLocation,
+                      let coordinates = miqatService.getCalculationMethod().asAstronomical?.coordinates,
+                      coordinates != state.currentCoordinates
+                else { return .none }
+                state.currentCoordinates = coordinates
+                state.currentLocationName = nil
+                refreshPreview(state: &state)
                 return resolvePlaceName(coordinates)
 
             case .view(.locationSearchTapped):
@@ -243,6 +257,19 @@ struct CalculationMethodSelectionFeature {
             await scheduleNotifications()
             reloadWidgets()
         }
+    }
+
+    private enum CancelID {
+        case calculationMethodChanges
+    }
+
+    private func observeCalculationMethod() -> Effect<Action> {
+        .run { send in
+            for await _ in miqatService.calculationMethodChanges() {
+                await send(.reducer(.calculationMethodChanged))
+            }
+        }
+        .cancellable(id: CancelID.calculationMethodChanges, cancelInFlight: true)
     }
 
     private func resolvePlaceName(_ coordinates: Miqat.Coordinates) -> Effect<Action> {
