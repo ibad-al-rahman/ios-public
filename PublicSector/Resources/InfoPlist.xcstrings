@@ -44,13 +44,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يُستخدم موقعك لعرض اتجاه القبلة."
+            "value" : "يُستخدم موقعك لعرض اتجاه القبلة، ولحساب مواقيت الصلاة حيث تكون إن اخترت ذلك."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your location is used to show the Qibla direction."
+            "value" : "Your location is used to show the Qibla direction and, if you choose, to calculate prayer times where you are."
           }
         }
       }

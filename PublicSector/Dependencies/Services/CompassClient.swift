@@ -8,12 +8,7 @@
 import CoreLocation
 import Dependencies
 import DependenciesMacros
-
-enum LocationAuthorization: Equatable, Sendable {
-    case notDetermined
-    case denied
-    case authorized
-}
+import MiqatKit
 
 enum CompassEvent: Equatable, Sendable {
     case authorization(LocationAuthorization)
@@ -105,12 +100,7 @@ private final class CompassManager: NSObject, @preconcurrency CLLocationManagerD
     }
 
     private var authorization: LocationAuthorization {
-        switch manager.authorizationStatus {
-        case .notDetermined: .notDetermined
-        case .authorizedAlways, .authorizedWhenInUse: .authorized
-        case .denied, .restricted: .denied
-        @unknown default: .denied
-        }
+        LocationAuthorization(manager.authorizationStatus)
     }
 
     private func startIfAuthorized() {

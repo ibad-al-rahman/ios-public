@@ -27,8 +27,9 @@ struct PrayerTimeTimelineProvider: TimelineProvider {
         in context: Context,
         completion: @escaping (Timeline<PrayerTimeEntry>) -> ()
     ) {
-        let timeline = Timeline(entries: getPrayerTimesSequnce(), policy: .atEnd)
-        completion(timeline)
+        Task {
+            completion(await CurrentLocationRefresh.timeline(entries: getPrayerTimesSequnce))
+        }
     }
 
     func getPrayerTimesSequnce() -> [PrayerTimeEntry] {

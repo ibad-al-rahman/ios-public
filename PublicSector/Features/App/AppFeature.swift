@@ -7,12 +7,19 @@
 
 import ComposableArchitecture
 import IbadAnalytics
+import MiqatKit
 
 @Reducer
 struct AppFeature {
     @Dependency(\.prayerTimesNotificationScheduler.scheduleNotifications) private var scheduleNotifications
     @Dependency(\.adhkarNotificationScheduler.scheduleNotifications) private var scheduleAdhkarNotifications
     @Dependency(\.widgetReloader.reloadAll) private var reloadWidgets
+    @Dependency(\.miqatService) private var miqatService
+    @Dependency(\.currentLocation) private var currentLocation
+
+    private enum CancelID {
+        case currentLocationSync
+    }
 
     enum Tab {
         case prayerTimes
@@ -41,6 +48,7 @@ struct AppFeature {
 
         enum ViewAction {
             case onAppear
+            case sceneDidBecomeActive
         }
         @CasePathable
         enum ReducerAction {
@@ -73,10 +81,16 @@ struct AppFeature {
             switch action {
             case .view(.onAppear):
                 reloadWidgets()
-                return .run { _ in
-                    await scheduleNotifications()
-                    await scheduleAdhkarNotifications()
-                }
+                return .merge(
+                    .run { _ in
+                        await scheduleNotifications()
+                        await scheduleAdhkarNotifications()
+                    },
+                    syncCurrentLocation()
+                )
+
+            case .view(.sceneDidBecomeActive):
+                return syncCurrentLocation()
 
             case let .reducer(.deepLink(.adhkar(.collection(collection)))):
                 state.selectedTab = .adhkar
@@ -103,5 +117,16 @@ struct AppFeature {
         Scope(state: \.adhkar, action: \.dependent.adhkar) {
             AdhkarFeature()
         }
+    }
+
+    /// Follows the device location when the user opted in, so prayer times, notifications and
+    /// widgets stay correct for travellers without revisiting settings.
+    private func syncCurrentLocation() -> Effect<Action> {
+        .run { _ in
+            guard await miqatService.syncWithCurrentLocation(using: currentLocation) else { return }
+            await scheduleNotifications()
+            reloadWidgets()
+        }
+        .cancellable(id: CancelID.currentLocationSync, cancelInFlight: true)
     }
 }

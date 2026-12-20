@@ -27,8 +27,9 @@ struct HijriDateTimelineProvider: TimelineProvider {
         in context: Context,
         completion: @escaping (Timeline<HijriDateEntry>) -> ()
     ) {
-        let timeline = Timeline(entries: getPrayerTimesSequnce(), policy: .atEnd)
-        completion(timeline)
+        Task {
+            completion(await CurrentLocationRefresh.timeline(entries: getPrayerTimesSequnce))
+        }
     }
 
     func getPrayerTimesSequnce() -> [HijriDateEntry] {

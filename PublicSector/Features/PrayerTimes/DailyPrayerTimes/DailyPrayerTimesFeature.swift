@@ -80,7 +80,9 @@ struct DailyPrayerTimesFeature {
         }
 
         @CasePathable
-        enum ReducerAction { }
+        enum ReducerAction {
+            case calculationMethodChanged
+        }
 
         @CasePathable
         enum DelegateAction { }
@@ -108,6 +110,10 @@ struct DailyPrayerTimesFeature {
                     state.date = .now
                 }
                 fillPrayerTimes(state: &state)
+                return observeCalculationMethod()
+
+            case .reducer(.calculationMethodChanged):
+                fillPrayerTimes(state: &state)
                 return .none
 
             case .binding(\.date):
@@ -117,6 +123,20 @@ struct DailyPrayerTimesFeature {
             default: return .none
             }
         }
+    }
+
+    private enum CancelID {
+        case calculationMethodChanges
+    }
+
+    /// Recomputes when the method changes while the screen is up (e.g. the device location moved).
+    private func observeCalculationMethod() -> Effect<Action> {
+        .run { send in
+            for await _ in miqatService.calculationMethodChanges() {
+                await send(.reducer(.calculationMethodChanged))
+            }
+        }
+        .cancellable(id: CancelID.calculationMethodChanges, cancelInFlight: true)
     }
 
     private func fillPrayerTimes(state: inout State) {

@@ -373,6 +373,54 @@
         }
       }
     },
+    "current_location" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموقع الحالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Location"
+          }
+        }
+      }
+    },
+    "current_location_unavailable" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحديد موقعك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't Find Your Location"
+          }
+        }
+      }
+    },
+    "current_location_unavailable_message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكد من تفعيل خدمات الموقع ثم حاول مجددًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make sure Location Services are on, then try again."
+          }
+        }
+      }
+    },
     "custom_fajr_angle" : {
       "localizations" : {
         "ar" : {
@@ -662,6 +710,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eid"
+          }
+        }
+      }
+    },
+    "enable_location_prayer_times_alert" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح بالوصول إلى الموقع من الإعدادات لحساب مواقيت الصلاة حيث تكون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow location access in Settings to calculate prayer times for where you are."
           }
         }
       }
@@ -1058,6 +1122,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Location"
+          }
+        }
+      }
+    },
+    "location_access_denied" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصول إلى الموقع متوقف"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location Access Is Off"
           }
         }
       }
@@ -1467,6 +1547,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notifications Disabled"
+          }
+        }
+      }
+    },
+    "ok" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسنًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -2057,6 +2153,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Update Now"
+          }
+        }
+      }
+    },
+    "use_current_location" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام الموقع الحالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Current Location"
+          }
+        }
+      }
+    },
+    "use_current_location_footer" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتبع مواقيت الصلاة موقعك كلما فتحت التطبيق، وتحدّثه الأدوات المصغّرة. يُحتفظ بموقعك المختار لحين إيقاف هذا الخيار."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer times follow your location whenever you open the app, and widgets keep it updated. Your selected location is kept for when you turn this off."
           }
         }
       }
