@@ -16,7 +16,7 @@ struct AppFeature {
 
     enum Tab {
         case prayerTimes
-        case events
+        case tools
         case settings
         case adhkar
     }
@@ -27,7 +27,7 @@ struct AppFeature {
 
         var selectedTab: Tab = .prayerTimes
         var prayerTimes = PrayerTimesFeature.State()
-        var events = EventsFeature.State()
+        var tools = ToolsFeature.State()
         var settings = SettingsFeature.State()
         var adhkar = AdhkarFeature.State()
     }
@@ -52,7 +52,7 @@ struct AppFeature {
         @CasePathable
         enum DependentAction {
             case prayerTimes(PrayerTimesFeature.Action)
-            case events(EventsFeature.Action)
+            case tools(ToolsFeature.Action)
             case settings(SettingsFeature.Action)
             case adhkar(AdhkarFeature.Action)
         }
@@ -94,8 +94,8 @@ struct AppFeature {
         Scope(state: \.prayerTimes, action: \.dependent.prayerTimes) {
             PrayerTimesFeature()
         }
-        Scope(state: \.events, action: \.dependent.events) {
-            EventsFeature()
+        Scope(state: \.tools, action: \.dependent.tools) {
+            ToolsFeature()
         }
         Scope(state: \.settings, action: \.dependent.settings) {
             SettingsFeature()

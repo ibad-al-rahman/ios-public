@@ -1,0 +1,59 @@
+//
+//  ToolsView.swift
+//  PublicSector
+//
+//  Created by Hamza Jadid on 20/12/2026.
+//
+
+import ComposableArchitecture
+import IbadRemoteConfig
+import SwiftUI
+
+struct ToolsView: View {
+    @Bindable var store: StoreOf<ToolsFeature>
+
+    var body: some View {
+        NavigationStack {
+            List {
+                NavigationRowView("events", systemName: "calendar.badge.clock")
+                    .onTapGesture { store.send(.onTapEvents) }
+                    .featureFlagged(.eventsScreen)
+
+                NavigationRowView("qibla", systemName: "location.north.circle")
+                    .onTapGesture { store.send(.onTapQibla) }
+                    .featureFlagged(.qiblaScreen)
+            }
+            .navigationDestination(
+                item: $store.scope(
+                    state: \.destination?.events,
+                    action: \.dependent.destination.events
+                ),
+                destination: { EventsView(store: $0) }
+            )
+            .navigationDestination(
+                item: $store.scope(
+                    state: \.destination?.qibla,
+                    action: \.dependent.destination.qibla
+                ),
+                destination: { QiblaView(store: $0) }
+            )
+            .navigationTitle("tools")
+        }
+        .onAppear { store.send(.onAppear) }
+    }
+}
+
+#Preview {
+    ToolsView(store: Store(
+        initialState: ToolsFeature.State(),
+        reducer: ToolsFeature.init
+    ))
+}
+
+#Preview {
+    ToolsView(store: Store(
+        initialState: ToolsFeature.State(),
+        reducer: ToolsFeature.init
+    ))
+    .arabicEnvironment()
+}
