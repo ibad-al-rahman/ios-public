@@ -84,10 +84,27 @@ struct QiblaView: View {
         } else if store.isFacingQibla {
             Label("qibla_facing", systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green)
-        } else {
-            Text("qibla_turn_hint")
-                .foregroundStyle(.secondary)
+        } else if let turnDirection = store.turnDirection {
+            turnInstruction(turnDirection)
         }
+    }
+
+    private func turnInstruction(_ direction: QiblaFeature.TurnDirection) -> some View {
+        let (text, systemImage): (Text, String) = switch direction {
+        case let .left(degrees): (Text("qibla_turn_left \(degrees)"), "arrow.counterclockwise")
+        case let .right(degrees): (Text("qibla_turn_right \(degrees)"), "arrow.clockwise")
+        }
+        return Label {
+            text.monospacedDigit()
+        } icon: {
+            Image(systemName: systemImage)
+                // Left and right are physical turns and must not mirror in right-to-left layouts.
+                .environment(\.layoutDirection, .leftToRight)
+        }
+        .font(.headline)
+        .foregroundStyle(.tint)
+        .contentTransition(.numericText())
+        .animation(.default, value: direction)
     }
 }
 
