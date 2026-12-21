@@ -1,0 +1,9 @@
+{
+  "id" : "c83def83-328e-475c-9a98-4ec82a75617d",
+  "targets" : [
+    {
+      "id" : "02F97FE7-0076-4706-AAA8-7F259D3AA29A",
+      "name" : "PublicSector"
+    }
+  ]
+}

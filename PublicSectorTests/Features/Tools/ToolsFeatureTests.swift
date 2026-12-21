@@ -33,4 +33,15 @@ struct ToolsFeatureTests {
             $0.destination = .qibla(QiblaFeature.State())
         }
     }
+
+    @Test
+    func tapFastingLogOpensFastingLog() async {
+        let store = TestStore(initialState: ToolsFeature.State()) {
+            ToolsFeature()
+        }
+
+        await store.send(.view(.onTapFastingLog)) {
+            $0.destination = .fastingLog(FastingLogFeature.State())
+        }
+    }
 }

@@ -25,6 +25,7 @@ struct ToolsFeature {
             case onAppear
             case onTapEvents
             case onTapQibla
+            case onTapFastingLog
         }
 
         @CasePathable
@@ -59,6 +60,10 @@ struct ToolsFeature {
                 state.destination = .qibla(QiblaFeature.State())
                 return .none
 
+            case .view(.onTapFastingLog):
+                state.destination = .fastingLog(FastingLogFeature.State())
+                return .none
+
             default:
                 return .none
             }
@@ -75,11 +80,13 @@ extension ToolsFeature {
         enum State: Equatable {
             case events(EventsFeature.State)
             case qibla(QiblaFeature.State)
+            case fastingLog(FastingLogFeature.State)
         }
 
         enum Action {
             case events(EventsFeature.Action)
             case qibla(QiblaFeature.Action)
+            case fastingLog(FastingLogFeature.Action)
         }
 
         var body: some ReducerOf<Self> {
@@ -88,6 +95,9 @@ extension ToolsFeature {
             }
             Scope(state: \.qibla, action: \.qibla) {
                 QiblaFeature()
+            }
+            Scope(state: \.fastingLog, action: \.fastingLog) {
+                FastingLogFeature()
             }
         }
     }

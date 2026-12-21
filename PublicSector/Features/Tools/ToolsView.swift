@@ -22,6 +22,10 @@ struct ToolsView: View {
                 NavigationRowView("qibla", systemName: "location.north.circle")
                     .onTapGesture { store.send(.onTapQibla) }
                     .featureFlagged(.qiblaScreen)
+
+                NavigationRowView("fasting_log", systemName: "moon.stars")
+                    .onTapGesture { store.send(.onTapFastingLog) }
+                    .featureFlagged(.fastingLogScreen)
             }
             .navigationDestination(
                 item: $store.scope(
@@ -36,6 +40,13 @@ struct ToolsView: View {
                     action: \.dependent.destination.qibla
                 ),
                 destination: { QiblaView(store: $0) }
+            )
+            .navigationDestination(
+                item: $store.scope(
+                    state: \.destination?.fastingLog,
+                    action: \.dependent.destination.fastingLog
+                ),
+                destination: { FastingLogView(store: $0) }
             )
             .navigationTitle("tools")
         }

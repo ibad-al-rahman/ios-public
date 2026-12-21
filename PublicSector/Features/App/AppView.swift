@@ -30,7 +30,7 @@ struct AppView: View {
         TabView(selection: $store.selectedTab) {
             prayerTimesScreen
             toolsScreen
-                .featureFlagged(oneOf: .eventsScreen, .qiblaScreen)
+                .featureFlagged(oneOf: .eventsScreen, .qiblaScreen, .fastingLogScreen)
             adhkarScreen
                 .featureFlagged(.adhkarScreen)
             settingsScreen

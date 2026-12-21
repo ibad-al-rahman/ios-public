@@ -23,6 +23,11 @@ public struct MiqatService: Sendable {
 
     public var getIslamicEvents: @Sendable (_ year: Int) -> [MiqatEventOccurrence] = { _ in [] }
 
+    /// The Ramadan in progress at the given time, or the most recent one before it.
+    public var getLatestRamadan: @Sendable (
+        _ timestampSecs: TimeInterval
+    ) -> MiqatRamadan = { _ in MiqatRamadan(hijriYear: 0, dayCount: 30, currentDay: nil) }
+
     /// Direction of the Qibla from the given coordinates, in degrees clockwise from true north.
     public var qiblaDirection: @Sendable (_ latitude: Double, _ longitude: Double) -> Double = { _, _ in 0 }
 
@@ -62,6 +67,9 @@ extension MiqatService: DependencyKey {
             },
             getIslamicEvents: { year in
                 Miqat.eventsForGregorianYear(gregorianYear: Int32(year)).map(MiqatEventOccurrence.init)
+            },
+            getLatestRamadan: { timestampSecs in
+                MiqatRamadan.latest(asOf: timestampSecs)
             },
             qiblaDirection: { latitude, longitude in
                 Miqat.qiblahDirection(coordinates: Coordinates(

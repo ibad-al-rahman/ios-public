@@ -31,6 +31,12 @@ extension SharedKey where Self == FileStorageKey<Settings.AdhkarNotifications> {
     }
 }
 
+extension SharedKey where Self == FileStorageKey<FastingLog>.Default {
+    static var fastingLog: Self {
+        Self[.fileStorage(.documentsDirectory.appending(path: "fastingLog.json")), default: FastingLog()]
+    }
+}
+
 extension SharedKey where Self == FileStorageKey<Settings.SelectedLocation?> {
     // Stored in the shared App Group container (not `.documentsDirectory`) so the widget can
     // read the same location and compute identical astronomical prayer times as the app.
