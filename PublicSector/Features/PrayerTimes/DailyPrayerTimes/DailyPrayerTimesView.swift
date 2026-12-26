@@ -46,14 +46,29 @@ struct DailyPrayerTimesView: View {
 
             Spacer()
 
-            Button { store.isDatePickerPresented = true } label: {
-                VStack(spacing: Spacing.extraExtraSmall) {
+            VStack(spacing: Spacing.extraExtraSmall) {
+                Button { store.isDatePickerPresented = true } label: {
                     Text(store.date, format: .dateTime.weekday(.wide).day().month(.wide))
                         .font(.headline)
-                    Text(store.dayInfo.hijri)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
                 }
+                .accessibilityValue(Text(store.dayInfo.hijri))
+
+                HStack(spacing: Spacing.extraSmall) {
+                    Button { store.isDatePickerPresented = true } label: {
+                        Text(store.dayInfo.hijri)
+                            .foregroundStyle(.secondary)
+                    }
+                    // Read as the date button's value instead.
+                    .accessibilityHidden(true)
+
+                    if store.canResetDate {
+                        Text(verbatim: "·")
+                            .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                        backToTodayButton
+                    }
+                }
+                .font(.subheadline)
             }
             .buttonStyle(.plain)
 
@@ -67,6 +82,24 @@ struct DailyPrayerTimesView: View {
         }
         .foregroundStyle(.primary)
         .padding(.top, Spacing.standard)
+    }
+
+    /// The link is small, so the tappable area reaches past it: the label is padded to about 44pt
+    /// tall and the negative padding takes that space back out of the layout.
+    private var backToTodayButton: some View {
+        let slop = EdgeInsets(top: 12, leading: 8, bottom: 12, trailing: 8)
+        return Button { store.send(.todayTapped) } label: {
+            HStack(spacing: Spacing.extraExtraSmall) {
+                Image(systemName: "arrow.counterclockwise")
+                    .imageScale(.small)
+                Text("back_to_today")
+            }
+            .fontWeight(.medium)
+                .foregroundStyle(Color.accentColor)
+                .padding(slop)
+                .contentShape(Rectangle())
+        }
+        .padding(EdgeInsets(top: -slop.top, leading: -slop.leading, bottom: -slop.bottom, trailing: -slop.trailing))
     }
 
     private var datePickerSheet: some View {

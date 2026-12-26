@@ -40,15 +40,6 @@ struct PrayerTimesView: View {
             Spacer(minLength: Spacing.none)
 
             if store.prayerTimesPicker == .daily {
-                if store.dailyPrayerState.canResetDate {
-                    Button { dailyStore.send(.todayTapped) } label: {
-                        Label("today", systemImage: "arrow.counterclockwise")
-                            .font(.subheadline.weight(.semibold))
-                    }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                }
-
                 ShareLink(item: store.dailyPrayerState.shareableText) {
                     Image(systemName: "square.and.arrow.up")
                         .font(.title3)
