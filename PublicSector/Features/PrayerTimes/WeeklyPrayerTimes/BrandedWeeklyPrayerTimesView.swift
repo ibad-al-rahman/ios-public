@@ -92,7 +92,7 @@ struct BrandedWeeklyPrayerTimesView: View {
         VStack(spacing: 0) {
             horizontalRule
             Text(note)
-                .font(.caption)
+                .font(.text(.caption))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(width: fullTableWidth, alignment: .center)
@@ -149,14 +149,14 @@ struct BrandedWeeklyPrayerTimesView: View {
             headerCell(height: headerHeight, width: weekColumnWidth) {
                 VStack(spacing: Spacing.extraSmall.rawValue) {
                     Text("week")
-                        .font(.headline)
+                        .font(.text(.headline))
                     hexagon
                 }
             }
             ForEach(week) { day in
                 dayCell(width: weekColumnWidth, background: Color("AccentColor")) {
                     Text(day.gregorian, format: .dateTime.weekday(.wide))
-                        .font(.headline)
+                        .font(.text(.headline))
                         .foregroundStyle(onAccent)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -230,7 +230,7 @@ struct BrandedWeeklyPrayerTimesView: View {
         HStack(spacing: 2) {
             year(first: first, last: last)
             Text(era)
-                .font(.caption2)
+                .font(.text(.caption2))
                 .minimumScaleFactor(0.5)
         }
     }
@@ -298,7 +298,7 @@ struct BrandedWeeklyPrayerTimesView: View {
                         headerCell(height: monthCellHeight, width: blockWidth) {
                             VStack(spacing: Spacing.extraExtraSmall.rawValue) {
                                 Text(verbatim: monthName(group.representativeIndex))
-                                    .font(.subheadline.bold())
+                                    .font(.text(.subheadline, weight: .bold))
                                     .minimumScaleFactor(0.3)
                                     .lineLimit(1)
                                     .multilineTextAlignment(.center)
@@ -340,7 +340,7 @@ struct BrandedWeeklyPrayerTimesView: View {
                 // Row 1: title spanning the whole block.
                 headerCell(height: headerHeight / 3, width: blockWidth) {
                     Text(titleKey)
-                        .font(.headline)
+                        .font(.text(.headline))
                         .minimumScaleFactor(0.5)
                         .lineLimit(1)
                 }
@@ -356,7 +356,7 @@ struct BrandedWeeklyPrayerTimesView: View {
                             background: Color("AccentColor")
                         ) {
                             Text(entry.prayer.localizedStringKey)
-                                .font(.subheadline.bold())
+                                .font(.text(.subheadline, weight: .bold))
                                 .foregroundStyle(onAccent)
                                 .minimumScaleFactor(0.5)
                                 .lineLimit(1)
@@ -410,7 +410,7 @@ struct BrandedWeeklyPrayerTimesView: View {
 
     private func unitLabel(_ key: LocalizedStringKey) -> some View {
         Text(key)
-            .font(.caption)
+            .font(.text(.caption))
             .frame(width: timeColumnWidth, height: headerHeight / 3)
     }
 
@@ -425,15 +425,13 @@ struct BrandedWeeklyPrayerTimesView: View {
                 .foregroundStyle(onAccent)
                 .frame(width: timeColumnWidth, height: rowHeight)
                 .background(Color("AccentColor"))
-                .font(numberFont(size: 32))
-                .bold()
+                .font(numberFont(size: 32, weight: .bold))
             divider(height: rowHeight)
             Text(verbatim: components?.minute?.localizedNumber(locale: locale, minimumDigits: 2) ?? "-")
                 .frame(width: timeColumnWidth, height: rowHeight)
-                .font(numberFont(size: 24))
-                .bold()
+                .font(numberFont(size: 24, weight: .bold))
         }
-        .font(.title3.bold())
+        .font(.text(.title3, weight: .bold))
         .environment(\.layoutDirection, .leftToRight)
     }
 
@@ -455,12 +453,12 @@ struct BrandedWeeklyPrayerTimesView: View {
     }
 
     /// The number font: the custom KFGQPC (Uthman Taha Naskh) bold face under
-    /// Arabic, otherwise the system font (regular) at the same size.
-    private func numberFont(size: CGFloat) -> Font {
+    /// Arabic, otherwise the `.text` face at the same size and the given weight.
+    private func numberFont(size: CGFloat, weight: Font.Weight = .regular) -> Font {
         if locale.language.languageCode == .arabic {
             .ibad(.quranic, size: size, weight: .bold)
         } else {
-            .ibad(.system, size: size)
+            .ibad(.text, size: size, weight: weight)
         }
     }
 
@@ -469,13 +467,13 @@ struct BrandedWeeklyPrayerTimesView: View {
         VStack(spacing: 0) {
             headerCell(height: headerHeight, width: eventsColumnWidth) {
                 Text("holidays_and_events")
-                    .font(.headline)
+                    .font(.text(.headline))
                     .multilineTextAlignment(.center)
             }
             ForEach(week) { day in
                 dayCell(width: eventsColumnWidth) {
                     Text(verbatim: day.islamicEvents.map(\.string).joined(separator: "\n"))
-                        .font(.caption)
+                        .font(.text(.caption))
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.6)
                 }

@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import SwiftUI
 
 /// Walks the user through a set of adhkar one dhikr at a time. Shows a header
@@ -31,7 +32,7 @@ struct AdhkarTourView: View {
             HStack {
                 if let index = store.activeIndex {
                     Text(verbatim: "\(index) / \(store.total)")
-                        .font(.subheadline)
+                        .font(.text(.subheadline))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                 }
@@ -39,7 +40,7 @@ struct AdhkarTourView: View {
                 Spacer()
 
                 Text(LocalizedStringKey(store.title))
-                    .font(.subheadline.weight(.semibold))
+                    .font(.text(.subheadline, weight: .semibold))
                     .foregroundStyle(.primary)
             }
 
@@ -75,7 +76,7 @@ struct AdhkarTourView: View {
             CompletionMark(size: 120)
 
             Text(verbatim: completionText)
-                .font(.title3.weight(.semibold))
+                .font(.text(.title3, weight: .semibold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.primary)
         }

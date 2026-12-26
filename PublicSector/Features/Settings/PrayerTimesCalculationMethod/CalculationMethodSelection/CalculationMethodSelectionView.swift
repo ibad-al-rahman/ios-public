@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import MiqatKit
 import SwiftUI
 
@@ -88,7 +89,7 @@ struct CalculationMethodSelectionView: View {
                     Text(selection.string)
                     if let caption = selection.caption {
                         Text(caption)
-                            .font(.caption)
+                            .font(.text(.caption))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -119,7 +120,7 @@ struct CalculationMethodSelectionView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
             Text(title)
-                .font(.subheadline)
+                .font(.text(.subheadline))
                 .foregroundStyle(.secondary)
             Picker(title, selection: selection) {
                 ForEach(customAngleOptions, id: \.self) { angle in

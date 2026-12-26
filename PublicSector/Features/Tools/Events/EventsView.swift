@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import SwiftUI
 
 struct EventsView: View {
@@ -47,7 +48,7 @@ struct EventsView: View {
             Spacer()
 
             Text(store.year, format: .number.grouping(.never))
-                .font(.headline)
+                .font(.text(.headline))
                 .monospacedDigit()
 
             Spacer()
@@ -70,12 +71,12 @@ struct EventsView: View {
                     HStack {
                         Text(event.gregorianDate, format: .dateTime.day().month(.wide).year())
                             .foregroundStyle(.secondary)
-                            .font(.footnote)
+                            .font(.text(.footnote))
                         Spacer()
                         if let formattedHijriDate = event.hijriDate.formatted {
                             Text(formattedHijriDate)
                                 .foregroundStyle(.secondary)
-                                .font(.footnote)
+                                .font(.text(.footnote))
                         }
                     }
                 }

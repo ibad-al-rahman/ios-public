@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import IbadRemoteConfig
 import SwiftUI
 
@@ -24,7 +25,7 @@ struct FeatureFlagView: View {
                     VStack(alignment: .leading) {
                         Text(verbatim: flag.key.display)
                         Text(verbatim: flag.key.description)
-                            .font(.caption2)
+                            .font(.text(.caption2))
                     }
                 }
             }

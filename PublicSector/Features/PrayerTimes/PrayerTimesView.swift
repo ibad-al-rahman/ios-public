@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import IbadRemoteConfig
 import SwiftUI
     
@@ -29,10 +30,10 @@ struct PrayerTimesView: View {
         HStack(alignment: .top, spacing: Spacing.medium) {
             VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
                 Text("prayer_times")
-                    .font(.largeTitle.bold())
+                    .font(.text(.largeTitle, weight: .bold))
                 if store.prayerTimesPicker == .daily, !store.dailyPrayerState.calculationNote.isEmpty {
                     Text(store.dailyPrayerState.calculationNote)
-                        .font(.footnote)
+                        .font(.text(.footnote))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -42,7 +43,7 @@ struct PrayerTimesView: View {
             if store.prayerTimesPicker == .daily {
                 ShareLink(item: store.dailyPrayerState.shareableText) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.title3)
+                        .font(.text(.title3))
                         .padding(.vertical, Spacing.small)
                 }
                 .accessibilityLabel(Text("share"))

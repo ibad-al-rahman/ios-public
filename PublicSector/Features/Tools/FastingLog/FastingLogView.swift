@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import MiqatKit
 import SwiftUI
 
@@ -17,7 +18,7 @@ struct FastingLogView: View {
             VStack(alignment: .leading, spacing: Spacing.large.rawValue) {
                 if let ramadan = store.ramadan {
                     Text(ramadanTitle(ramadan))
-                        .font(.footnote.weight(.semibold))
+                        .font(.text(.footnote, weight: .semibold))
                         .textCase(.uppercase)
                         .foregroundStyle(.secondary)
                 }
@@ -59,7 +60,7 @@ struct FastingLogView: View {
         }
 
         Text("fasting_tap_hint")
-            .font(.footnote)
+            .font(.text(.footnote))
             .foregroundStyle(.secondary)
 
         owedCard
@@ -71,7 +72,7 @@ struct FastingLogView: View {
                 .foregroundStyle(.secondary)
             Spacer()
             Text(store.log.totalMissedCount, format: .number)
-                .font(.title2.weight(.bold))
+                .font(.text(.title2, weight: .bold))
                 .foregroundStyle(store.log.totalMissedCount > 0 ? Color.missed : .primary)
                 .contentTransition(.numericText())
         }
@@ -94,11 +95,11 @@ private struct StatCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.extraSmall.rawValue) {
             Text(value, format: .number)
-                .font(.title2.weight(.bold))
+                .font(.text(.title2, weight: .bold))
                 .foregroundStyle(tint)
                 .contentTransition(.numericText())
             Text(label)
-                .font(.footnote)
+                .font(.text(.footnote))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
