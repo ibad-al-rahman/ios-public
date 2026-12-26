@@ -1,6 +1,6 @@
 //
 //  Int+LocalizedNumber.swift
-//  PublicSector
+//  MiqatKit
 //
 //  Created by Hamza Jadid on 01/07/2026.
 //
@@ -12,10 +12,11 @@ extension Int {
     /// (e.g. Arabic-Indic numerals under `ar`, Western digits under `en`),
     /// without any grouping separator.
     /// - Parameters:
-    ///   - locale: The locale whose number system to use.
+    ///   - locale: The locale whose number system to use. Defaults to the
+    ///     system locale, which follows the user's numbers setting.
     ///   - minimumDigits: Zero-pads the result to at least this many digits
     ///     before localizing (e.g. `5` → `05` → `٠٥`).
-    func localizedNumber(locale: Locale, minimumDigits: Int = 1) -> String {
+    public func localizedNumber(locale: Locale = .current, minimumDigits: Int = 1) -> String {
         let formatter = NumberFormatter()
         formatter.locale = locale
         formatter.numberStyle = .none
