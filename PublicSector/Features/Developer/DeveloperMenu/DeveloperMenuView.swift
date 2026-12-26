@@ -55,6 +55,9 @@ struct DeveloperMenuView: View {
 
     private var actionsSection: some View {
         Section {
+            Button(action: { store.send(.onTapResetOnboarding) }) {
+                Text(verbatim: "Reset Onboarding")
+            }
             Button(
                 role: .destructive,
                 action: { store.send(.onTapSimulateCrash) }
@@ -63,6 +66,8 @@ struct DeveloperMenuView: View {
             }
         } header: {
             Text(verbatim: "Actions")
+        } footer: {
+            Text(verbatim: "Onboarding shows again on the next launch.")
         }
     }
 }

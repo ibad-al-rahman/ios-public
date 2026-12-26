@@ -14,6 +14,8 @@ import Testing
 struct AppEntryFeatureDeepLinkTests {
     @Test
     func deepLinkFromStartupEntersAppAndNavigates() async {
+        @Shared(.hasCompletedOnboarding) var hasCompletedOnboarding: Bool? = nil
+        $hasCompletedOnboarding.withLock { $0 = true }
         let store = TestStore(initialState: AppEntryFeature.State.startup(StartupFeature.State())) {
             AppEntryFeature()
         } withDependencies: {

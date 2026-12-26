@@ -19,6 +19,14 @@ extension SharedKey where Self == AppStorageKey<Bool> {
     }
 }
 
+extension SharedKey where Self == AppStorageKey<Bool?> {
+    /// `nil` until the first launch decides whether onboarding is needed: installs that already
+    /// carry user settings are marked `true` without showing it. `false` means it still has to run.
+    static var hasCompletedOnboarding: Self {
+        appStorage("hasCompletedOnboarding")
+    }
+}
+
 extension SharedKey where Self == FileStorageKey<Settings.PrayerTimesNotifications> {
     static var prayerTimesNotifications: Self {
         fileStorage(.documentsDirectory.appending(path: "prayerTimesNotifications.json"))

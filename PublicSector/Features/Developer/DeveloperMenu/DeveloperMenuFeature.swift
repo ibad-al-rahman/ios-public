@@ -26,6 +26,7 @@ struct DeveloperMenuFeature {
             case onTapDone
             case onTapSimulateCrash
             case onTapFeatureFlag
+            case onTapResetOnboarding
         }
 
         @CasePathable
@@ -51,6 +52,12 @@ struct DeveloperMenuFeature {
 
             case .view(.onTapFeatureFlag):
                 state.destination = .featureFlag(FeatureFlagFeature.State())
+                return .none
+
+            case .view(.onTapResetOnboarding):
+                // Takes effect on the next launch, when `AppEntryFeature` decides what to show.
+                @Shared(.hasCompletedOnboarding) var hasCompletedOnboarding: Bool? = nil
+                $hasCompletedOnboarding.withLock { $0 = false }
                 return .none
 
             case .reducer, .delegate, .dependent:
