@@ -64,39 +64,12 @@ struct WeeklyPrayerTimesView: View {
                 .listRowBackground(Color.clear)
             }
         } header: {
-            HStack {
-                Text("timings")
-                Spacer()
-                if !store.week.isEmpty {
-                    shareButton
-                }
-            }
+            Text("timings")
         } footer: {
             if let note = store.calculationNote {
                 Text(note)
             }
         }
-    }
-
-    private var shareButton: some View {
-        // The snapshot is built lazily inside the render closure, so tapping —
-        // not every header redraw — is what triggers the (main-actor) render.
-        // The reducer runs it off the current run-loop turn to keep the tap snappy.
-        let week = store.week
-        let note = store.calculationNote
-        return Button {
-            store.send(.shareTapped(render: {
-                BrandedWeeklyPrayerTimesView(week: week, calculationNote: note, rounded: false).snapshot()
-            }))
-        } label: {
-            if store.isRenderingShareImage {
-                ProgressView()
-            } else {
-                Label("share", systemImage: "square.and.arrow.up")
-            }
-        }
-        .disabled(store.isRenderingShareImage)
-        .textCase(nil)
     }
 
     private func dateText(date: Date?) -> some View {

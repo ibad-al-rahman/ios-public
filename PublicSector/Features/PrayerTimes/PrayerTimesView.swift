@@ -26,6 +26,10 @@ struct PrayerTimesView: View {
         store.scope(state: \.dailyPrayerState, action: \.dependent.dailyPrayer)
     }
 
+    private var weeklyStore: StoreOf<WeeklyPrayerTimesFeature> {
+        store.scope(state: \.weeklyPrayerState, action: \.dependent.weeklyPrayer)
+    }
+
     private var header: some View {
         HStack(alignment: .top, spacing: Spacing.medium) {
             VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
@@ -40,17 +44,49 @@ struct PrayerTimesView: View {
 
             Spacer(minLength: Spacing.none)
 
-            if store.prayerTimesPicker == .daily {
+            switch store.prayerTimesPicker {
+            case .daily:
                 ShareLink(item: store.dailyPrayerState.shareableText) {
-                    Image(systemName: "square.and.arrow.up")
-                        .font(.text(.title3))
-                        .padding(.vertical, Spacing.small)
+                    shareIcon
                 }
                 .accessibilityLabel(Text("share"))
+
+            case .weekly:
+                if !weeklyStore.week.isEmpty {
+                    weeklyShareButton
+                }
             }
         }
         .padding(.horizontal)
         .padding(.top, Spacing.standard)
+    }
+
+    private var shareIcon: some View {
+        Image(systemName: "square.and.arrow.up")
+            .font(.text(.title3))
+            .padding(.vertical, Spacing.small)
+    }
+
+    private var weeklyShareButton: some View {
+        // The snapshot is built lazily inside the render closure, so tapping —
+        // not every header redraw — is what triggers the (main-actor) render.
+        // The reducer runs it off the current run-loop turn to keep the tap snappy.
+        let week = weeklyStore.week
+        let note = weeklyStore.calculationNote
+        return Button {
+            weeklyStore.send(.shareTapped(render: {
+                BrandedWeeklyPrayerTimesView(week: week, calculationNote: note, rounded: false).snapshot()
+            }))
+        } label: {
+            if weeklyStore.isRenderingShareImage {
+                ProgressView()
+                    .padding(.vertical, Spacing.small)
+            } else {
+                shareIcon
+            }
+        }
+        .disabled(weeklyStore.isRenderingShareImage)
+        .accessibilityLabel(Text("share"))
     }
 
     private var picker: some View {
@@ -81,10 +117,7 @@ struct PrayerTimesView: View {
     }
 
     var weeklyPicker: some View {
-        WeeklyPrayerTimesView(store: store.scope(
-            state: \.weeklyPrayerState,
-            action: \.dependent.weeklyPrayer
-        ))
+        WeeklyPrayerTimesView(store: weeklyStore)
     }
 }
 
