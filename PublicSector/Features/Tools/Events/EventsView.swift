@@ -7,6 +7,7 @@
 
 import ComposableArchitecture
 import IbadDesign
+import MiqatKit
 import SwiftUI
 
 struct EventsView: View {

@@ -7,6 +7,7 @@
 
 import Dependencies
 import IbadDesign
+import MiqatKit
 import SwiftUI
 
 struct BrandedWeeklyPrayerTimesView: View {

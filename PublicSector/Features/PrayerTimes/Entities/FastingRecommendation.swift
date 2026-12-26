@@ -17,7 +17,7 @@ struct FastingRecommendation: Equatable {
     let daysAway: Int
 
     var hijriDayMonth: String {
-        DayEvent.hijriDayMonth(day: hijriDay, monthName: hijriMonthName)
+        MiqatHijriDate.formattedDayMonth(day: hijriDay, monthName: hijriMonthName)
     }
 }
 

@@ -19,15 +19,6 @@ struct DayEvent: Equatable, Identifiable {
     var id: IslamicEvent { event }
 
     var hijriDayMonth: String {
-        Self.hijriDayMonth(day: hijriDay, monthName: hijriMonthName)
-    }
-
-    /// "27 Rajab", or just the day when the month name can't be resolved.
-    static func hijriDayMonth(day: Int, monthName: String?) -> String {
-        if let monthName {
-            "\(day) \(monthName)"
-        } else {
-            "\(day)"
-        }
+        MiqatHijriDate.formattedDayMonth(day: hijriDay, monthName: hijriMonthName)
     }
 }

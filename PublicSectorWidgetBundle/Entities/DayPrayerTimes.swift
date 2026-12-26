@@ -50,12 +50,9 @@ extension DayPrayerTimes {
         dateFormatter.dateFormat = "yyyy"
         self.gregorianYear = dateFormatter.string(from: data.gregorian)
 
-        let numberFormatter = NumberFormatter()
-        numberFormatter.numberStyle = .none
-
-        self.hijriDay = numberFormatter.string(from: NSNumber(value: data.hijriDate.day)) ?? "\(data.hijriDate.day)"
-        self.hijriMonth = data.hijriDate.localeMonth ?? "\(data.hijriDate.month)"
-        self.hijriYear = numberFormatter.string(from: NSNumber(value: data.hijriDate.year)) ?? "\(data.hijriDate.year)"
+        self.hijriDay = data.hijriDate.localizedDay
+        self.hijriMonth = data.hijriDate.localeMonth ?? data.hijriDate.month.localizedNumber()
+        self.hijriYear = data.hijriDate.localizedYear
 
         self.fajr = data.fajr
         self.sunrise = data.sunrise
