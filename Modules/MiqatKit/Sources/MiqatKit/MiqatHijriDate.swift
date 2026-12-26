@@ -25,6 +25,12 @@ public struct MiqatHijriDate: Sendable, Equatable {
         return formatter.string(from: date)
     }
 
+    public init(day: Int, month: Int, year: Int) {
+        self.day = day
+        self.month = month
+        self.year = year
+    }
+
     init(from hijriDate: HijriDate) {
         self.day = Int(hijriDate.day)
         self.month = Int(hijriDate.month)

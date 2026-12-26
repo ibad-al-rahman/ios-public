@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ibad-al-rahman/miqat",
       "state" : {
-        "revision" : "28e1b8e649d060447687d07b361d088b0be901ad",
-        "version" : "0.7.0"
+        "revision" : "e115a17f4b72fea39e1d3b7719f365b4f7f13de5",
+        "version" : "0.8.0"
       }
     },
     {

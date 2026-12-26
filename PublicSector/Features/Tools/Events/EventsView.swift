@@ -64,7 +64,7 @@ struct EventsView: View {
 
     private var eventRows: some View {
         Section {
-            ForEach(store.filteredEvents, id: \.event) { event in
+            ForEach(store.filteredEvents) { event in
                 VStack(alignment: .leading, spacing: Spacing.extraSmall.rawValue) {
                     Text(event.event.string)
                     HStack {

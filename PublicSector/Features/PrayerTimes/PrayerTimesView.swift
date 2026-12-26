@@ -13,14 +13,52 @@ struct PrayerTimesView: View {
     @Bindable var store: StoreOf<PrayerTimesFeature>
 
     var body: some View {
-        NavigationStack {
-            VStack {
-                picker
-                content
-            }
-            .navigationTitle("prayer_times")
-            .navigationBarTitleDisplayMode(.inline)
+        VStack(spacing: Spacing.medium) {
+            header
+            picker
+            content
         }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private var dailyStore: StoreOf<DailyPrayerTimesFeature> {
+        store.scope(state: \.dailyPrayerState, action: \.dependent.dailyPrayer)
+    }
+
+    private var header: some View {
+        HStack(alignment: .top, spacing: Spacing.medium) {
+            VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
+                Text("prayer_times")
+                    .font(.largeTitle.bold())
+                if store.prayerTimesPicker == .daily, !store.dailyPrayerState.calculationNote.isEmpty {
+                    Text(store.dailyPrayerState.calculationNote)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            Spacer(minLength: Spacing.none)
+
+            if store.prayerTimesPicker == .daily {
+                if store.dailyPrayerState.canResetDate {
+                    Button { dailyStore.send(.todayTapped) } label: {
+                        Label("today", systemImage: "arrow.counterclockwise")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+                }
+
+                ShareLink(item: store.dailyPrayerState.shareableText) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.title3)
+                        .padding(.vertical, Spacing.small)
+                }
+                .accessibilityLabel(Text("share"))
+            }
+        }
+        .padding(.horizontal)
+        .padding(.top, Spacing.standard)
     }
 
     private var picker: some View {
@@ -47,10 +85,7 @@ struct PrayerTimesView: View {
     }
 
     var dailyPrayer: some View {
-        DailyPrayerTimesView(store: store.scope(
-            state: \.dailyPrayerState,
-            action: \.dependent.dailyPrayer
-        ))
+        DailyPrayerTimesView(store: dailyStore)
     }
 
     var weeklyPicker: some View {
