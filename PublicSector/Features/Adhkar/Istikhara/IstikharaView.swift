@@ -20,7 +20,7 @@ struct IstikharaView: View {
             Spacer(minLength: Spacing.large)
 
             Text(store.duaa)
-                .font(.system(.title2, design: .serif))
+                .font(.arabic(.title2))
                 .multilineTextAlignment(.center)
                 .lineSpacing(Spacing.small)
                 .foregroundStyle(Color.Ibad.textPrimary)

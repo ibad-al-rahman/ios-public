@@ -19,6 +19,8 @@ struct PublicSectorApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .font(.text(.body))
+                .tint(Color.Ibad.accent)
         }
     }
 }

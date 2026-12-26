@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import SwiftUI
 
 struct DailyPrayerTimesView: View {
@@ -49,7 +50,7 @@ struct DailyPrayerTimesView: View {
             VStack(spacing: Spacing.extraExtraSmall) {
                 Button { store.isDatePickerPresented = true } label: {
                     Text(store.date, format: .dateTime.weekday(.wide).day().month(.wide))
-                        .font(.headline)
+                        .font(.text(.headline))
                 }
                 .accessibilityValue(Text(store.dayInfo.hijri))
 
@@ -68,7 +69,7 @@ struct DailyPrayerTimesView: View {
                         backToTodayButton
                     }
                 }
-                .font(.subheadline)
+                .font(.text(.subheadline))
             }
             .buttonStyle(.plain)
 
@@ -94,7 +95,7 @@ struct DailyPrayerTimesView: View {
                     .imageScale(.small)
                 Text("back_to_today")
             }
-            .fontWeight(.medium)
+            .font(.text(.body, weight: .medium))
                 .foregroundStyle(Color.accentColor)
                 .padding(slop)
                 .contentShape(Rectangle())
@@ -132,7 +133,7 @@ struct DailyPrayerTimesView: View {
         if store.fastingRecommendation != nil || !store.events.isEmpty {
             VStack(alignment: .leading, spacing: Spacing.standard) {
                 Text("events_and_reminders")
-                    .font(.subheadline.weight(.medium))
+                    .font(.text(.subheadline, weight: .medium))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, Spacing.extraSmall)
 
@@ -166,16 +167,16 @@ struct DailyPrayerTimesView: View {
     private func row(systemImage: String, tint: Color, title: String, subtitle: String) -> some View {
         HStack(spacing: Spacing.medium) {
             Image(systemName: systemImage)
-                .font(.subheadline)
+                .font(.text(.subheadline))
                 .foregroundStyle(tint)
                 .frame(width: 32, height: 32)
                 .background(tint.opacity(0.12), in: Circle())
 
             VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
                 Text(title)
-                    .font(.headline)
+                    .font(.text(.headline))
                 Text(subtitle)
-                    .font(.footnote)
+                    .font(.text(.footnote))
                     .foregroundStyle(.secondary)
             }
 
@@ -230,13 +231,13 @@ private struct PrayerRowView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
                         Text(row.prayer.localizedStringKey)
-                            .font(.headline)
+                            .font(.text(.headline))
                         Text("now_until \(until.formatted(date: .omitted, time: .shortened))")
-                            .font(.caption)
+                            .font(.text(.caption))
                             .foregroundStyle(Color.accentColor)
                     }
                     Spacer()
-                    time.font(.headline)
+                    time.font(.text(.headline))
                 }
                 ProgressView(value: min(max(progress, 0), 1))
                     .tint(Color.accentColor)
@@ -256,7 +257,7 @@ private struct PrayerRowView: View {
                 VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
                     Text(row.prayer.localizedStringKey)
                     Text("next_in \(countdown(remaining: remaining))")
-                        .font(.caption)
+                        .font(.text(.caption))
                         .monospacedDigit()
                         .foregroundStyle(Color.accentColor)
                 }

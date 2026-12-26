@@ -56,13 +56,13 @@ struct DhikrView: View {
         }
     }
 
-    /// The Quranic (KFGQPC) face for verses; the serif system font for
-    /// non-verse adhkar.
+    /// The Quranic (KFGQPC) face for verses; Noto Naskh Arabic for non-verse
+    /// adhkar.
     private var verseFont: Font {
         if store.dhikr.isVerse {
             .quranic(.verse)
         } else {
-            .system(.title2, design: .serif)
+            .arabic(.title2)
         }
     }
 
@@ -80,11 +80,11 @@ struct DhikrView: View {
             CompletionMark(size: 64)
 
             Text("dhikr_done")
-                .font(.headline)
+                .font(.text(.headline))
                 .foregroundStyle(Color.Ibad.textSecondary)
 
             Text("dhikr_next_hint")
-                .font(.footnote)
+                .font(.text(.footnote))
                 .foregroundStyle(Color.Ibad.textTertiary)
         }
     }
@@ -98,11 +98,11 @@ struct DhikrView: View {
                 .contentTransition(.numericText())
 
             Text(verbatim: "/ \(store.dhikr.target)")
-                .font(.headline)
+                .font(.text(.headline))
                 .foregroundStyle(Color.Ibad.textSecondary)
 
             Text("dhikr_count_hint")
-                .font(.footnote)
+                .font(.text(.footnote))
                 .foregroundStyle(Color.Ibad.textTertiary)
                 .padding(.top, Spacing.small)
         }

@@ -2,11 +2,12 @@
 //  FontRegistration.swift
 //  IbadDesign
 //
-//  The KFGQPC (Uthman Taha Naskh) font ships inside this package's resource
-//  bundle rather than the app bundle, so it is not picked up by the app's
-//  `UIAppFonts` Info.plist key. Callers must register it programmatically once
-//  at startup via `IbadDesign.registerFonts()` before any `Font.quranic(...)`
-//  will resolve.
+//  The KFGQPC (Uthman Taha Naskh), Noto Sans and Noto Naskh Arabic fonts ship
+//  inside this package's resource bundle rather than the app bundle, so they
+//  are not picked up by the app's `UIAppFonts` Info.plist key. Callers must
+//  register them programmatically once at startup via
+//  `IbadDesign.registerFonts()` before any `.quranic`, `.text` or `.arabic`
+//  font will resolve.
 //
 
 import CoreText
@@ -16,17 +17,36 @@ import Foundation
 public enum IbadDesign {
     /// PostScript names the fonts register under, used by callers that resolve
     /// them through `Font.custom` / `UIFont(name:size:)`. These are the fonts'
-    /// *internal* PostScript names, which differ from the `.ttf` filenames — the
-    /// filenames are hyphenated, the PostScript names are not.
+    /// *internal* PostScript names. For KFGQPC they differ from the `.ttf`
+    /// filenames (the filenames are hyphenated, the PostScript names are not);
+    /// for Noto they match.
     public enum FontName {
         public static let quranicRegular = "KFGQPCUthmanTahaNaskh"
         public static let quranicBold = "KFGQPCUthmanTahaNaskh-Bold"
+
+        public static let textRegular = "NotoSans-Regular"
+        public static let textMedium = "NotoSans-Medium"
+        public static let textSemibold = "NotoSans-SemiBold"
+        public static let textBold = "NotoSans-Bold"
+
+        public static let arabicRegular = "NotoNaskhArabic-Regular"
+        public static let arabicMedium = "NotoNaskhArabic-Medium"
+        public static let arabicSemibold = "NotoNaskhArabic-SemiBold"
+        public static let arabicBold = "NotoNaskhArabic-Bold"
     }
 
     /// The `.ttf` resource base names bundled with the package.
     private static let fontResources = [
         "KFGQPC-Uthman-Taha-Naskh-Regular",
         "KFGQPC-Uthman-Taha-Naskh-Bold",
+        "NotoSans-Regular",
+        "NotoSans-Medium",
+        "NotoSans-SemiBold",
+        "NotoSans-Bold",
+        "NotoNaskhArabic-Regular",
+        "NotoNaskhArabic-Medium",
+        "NotoNaskhArabic-SemiBold",
+        "NotoNaskhArabic-Bold",
     ]
 
     private static let registerOnce: Void = {

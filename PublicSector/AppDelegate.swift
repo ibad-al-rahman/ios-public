@@ -8,6 +8,7 @@
 import Dependencies
 import FirebaseCore
 import FirebaseMessaging
+import IbadDesign
 import UIKit
 import UserNotifications
 
@@ -20,6 +21,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil
     ) -> Bool {
+        // Here rather than in `App.init`: touching UIKit appearance proxies before
+        // UIApplication exists makes UIKit fall back to the system blue tint.
+        IbadDesign.applyAppearance()
         FirebaseCore.FirebaseApp.configure()
         UNUserNotificationCenter.current().delegate = self
         Messaging.messaging().delegate = self

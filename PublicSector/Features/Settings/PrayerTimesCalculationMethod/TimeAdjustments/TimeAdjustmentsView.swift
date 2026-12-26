@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import SwiftUI
 
 struct TimeAdjustmentsView: View {
@@ -35,7 +36,7 @@ struct TimeAdjustmentsView: View {
                     Text(title)
                     if let time {
                         Text(time, format: .dateTime.hour().minute())
-                            .font(.caption)
+                            .font(.text(.caption))
                             .foregroundStyle(.secondary)
                     }
                 }

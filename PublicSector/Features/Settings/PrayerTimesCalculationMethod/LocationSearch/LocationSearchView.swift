@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import SwiftUI
 
 struct LocationSearchView: View {
@@ -32,7 +33,7 @@ struct LocationSearchView: View {
                                     Text(completion.title)
                                     if !completion.subtitle.isEmpty {
                                         Text(completion.subtitle)
-                                            .font(.caption)
+                                            .font(.text(.caption))
                                     }
                                 }
                             }

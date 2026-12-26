@@ -6,6 +6,7 @@
 //
 
 import ComposableArchitecture
+import IbadDesign
 import SwiftUI
 
 struct QiblaView: View {
@@ -60,11 +61,11 @@ struct QiblaView: View {
 
             VStack(spacing: Spacing.standard.rawValue) {
                 bearing
-                    .font(.headline)
+                    .font(.text(.headline))
                     .monospacedDigit()
 
                 status
-                    .font(.subheadline)
+                    .font(.text(.subheadline))
             }
             .multilineTextAlignment(.center)
 
@@ -101,7 +102,7 @@ struct QiblaView: View {
                 // Left and right are physical turns and must not mirror in right-to-left layouts.
                 .environment(\.layoutDirection, .leftToRight)
         }
-        .font(.headline)
+        .font(.text(.headline))
         .foregroundStyle(.tint)
         .contentTransition(.numericText())
         .animation(.default, value: direction)
@@ -165,7 +166,7 @@ private struct QiblaDialView: View {
 
             ForEach(Self.cardinals, id: \.1) { key, angle in
                 Text(key)
-                    .font(.headline)
+                    .font(.text(.headline))
                     .foregroundStyle(angle == 0 ? .red : .primary)
                     .offset(y: -radius + 32)
                     .rotationEffect(.degrees(angle))

@@ -5,6 +5,7 @@
 //  Created by Hamza Jadid on 20/12/2026.
 //
 
+import IbadDesign
 import MiqatKit
 import SwiftUI
 
@@ -55,7 +56,7 @@ struct RamadanCalendarView: View {
                 switch cell {
                 case let .weekday(_, symbol):
                     Text(symbol)
-                        .font(.caption.weight(.semibold))
+                        .font(.text(.caption, weight: .semibold))
                         .textCase(.uppercase)
                         .foregroundStyle(.secondary)
                         .accessibilityHidden(true)
