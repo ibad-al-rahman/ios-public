@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum Prayer: Equatable {
+enum Prayer: Hashable {
     case imsak
     case fajr
     case sunrise

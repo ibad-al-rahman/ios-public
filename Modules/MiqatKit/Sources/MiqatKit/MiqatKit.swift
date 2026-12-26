@@ -23,6 +23,23 @@ public struct MiqatService: Sendable {
 
     public var getIslamicEvents: @Sendable (_ year: Int) -> [MiqatEventOccurrence] = { _ in [] }
 
+    /// Every event from the date of `timestampSecs` through `withinDays` days later, both ends
+    /// included, sorted chronologically.
+    public var getUpcomingEvents: @Sendable (
+        _ timestampSecs: TimeInterval,
+        _ withinDays: Int
+    ) -> [MiqatEventOccurrence] = { _, _ in [] }
+
+    /// The ruling on fasting the date of `timestampSecs`.
+    public var getFastingStatus: @Sendable (_ timestampSecs: TimeInterval) -> FastingStatus = { _ in .permissible }
+
+    /// Every day from the date of `timestampSecs` through `withinDays` days later, both ends
+    /// included, whose ruling isn't permissible, in date order.
+    public var getFastingSchedule: @Sendable (
+        _ timestampSecs: TimeInterval,
+        _ withinDays: Int
+    ) -> [MiqatFastingDay] = { _, _ in [] }
+
     /// The Ramadan in progress at the given time, or the most recent one before it.
     public var getLatestRamadan: @Sendable (
         _ timestampSecs: TimeInterval
@@ -67,6 +84,22 @@ extension MiqatService: DependencyKey {
             },
             getIslamicEvents: { year in
                 Miqat.eventsForGregorianYear(gregorianYear: Int32(year)).map(MiqatEventOccurrence.init)
+            },
+            getUpcomingEvents: { timestampSecs, withinDays in
+                Miqat.upcomingEvents(
+                    fromTimestampSecs: Int64(timestampSecs),
+                    withinDays: UInt32(clamping: withinDays)
+                ).map(MiqatEventOccurrence.init)
+            },
+            getFastingStatus: { timestampSecs in
+                // `nil` only for timestamps far outside any real date.
+                Miqat.fastingStatus(timestampSecs: Int64(timestampSecs)) ?? .permissible
+            },
+            getFastingSchedule: { timestampSecs, withinDays in
+                Miqat.fastingSchedule(
+                    fromTimestampSecs: Int64(timestampSecs),
+                    withinDays: UInt32(clamping: withinDays)
+                ).map(MiqatFastingDay.init)
             },
             getLatestRamadan: { timestampSecs in
                 MiqatRamadan.latest(asOf: timestampSecs)

@@ -13,11 +13,21 @@ struct DailyPrayerTimesView: View {
     @Bindable var store: StoreOf<DailyPrayerTimesFeature>
 
     var body: some View {
-        List {
-            datePicker
-            content
+        ScrollView {
+            VStack(spacing: Spacing.large) {
+                dateNavigator
+                timings
+                events
+            }
+            .padding(.horizontal, Spacing.large)
+            .padding(.bottom, Spacing.large)
+        }
+        .background(Color(.systemGroupedBackground))
+        .sheet(isPresented: $store.isDatePickerPresented) {
+            datePickerSheet
         }
         .onAppear { store.send(.onAppear) }
+        .onDisappear { store.send(.onDisappear) }
         .onChange(of: scenePhase) { (oldPhase, newPhase) in
             if newPhase == .active {
                 store.send(.onAppear)
@@ -25,130 +35,236 @@ struct DailyPrayerTimesView: View {
         }
     }
 
-    var content: some View {
-        Group {
-            dayPrayerTimes(store.dayInfo)
-            todaysEvents
+    // MARK: - Date
+    private var dateNavigator: some View {
+        HStack {
+            Button { store.send(.previousDayTapped) } label: {
+                Image(systemName: "chevron.backward")
+                    .padding(Spacing.standard)
+            }
+            .accessibilityLabel(Text("previous_day"))
+
+            Spacer()
+
+            Button { store.isDatePickerPresented = true } label: {
+                VStack(spacing: Spacing.extraExtraSmall) {
+                    Text(store.date, format: .dateTime.weekday(.wide).day().month(.wide))
+                        .font(.headline)
+                    Text(store.dayInfo.hijri)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .buttonStyle(.plain)
+
+            Spacer()
+
+            Button { store.send(.nextDayTapped) } label: {
+                Image(systemName: "chevron.forward")
+                    .padding(Spacing.standard)
+            }
+            .accessibilityLabel(Text("next_day"))
         }
+        .foregroundStyle(.primary)
+        .padding(.top, Spacing.standard)
     }
 
-    private var datePicker: some View {
-        Section {
-            DatePicker(
-                "date",
-                selection: $store.date,
-                displayedComponents: [.date]
-            )
-            .datePickerStyle(.compact)
-            /* A hack to force closing the date picker on picking a date */
-            .id(store.date.timeIntervalSince1970)
-        } header: {
-            HStack {
-                Spacer()
+    private var datePickerSheet: some View {
+        DatePicker(
+            "date",
+            selection: $store.date,
+            displayedComponents: [.date]
+        )
+        .datePickerStyle(.graphical)
+        .padding()
+        .presentationDetents([.medium])
+    }
 
-                if store.canResetDate {
-                    Button(action: { store.date = .now }) {
-                        Label(
-                            "back_to_today",
-                            systemImage: "clock.arrow.trianglehead.counterclockwise.rotate.90"
+    // MARK: - Timings
+
+    private var timings: some View {
+        VStack(spacing: Spacing.none) {
+            ForEach(store.prayerRows) { row in
+                PrayerRowView(row: row)
+            }
+        }
+        .padding(.vertical, Spacing.standard)
+        .card()
+    }
+
+    // MARK: - Events & reminders
+
+    @ViewBuilder
+    private var events: some View {
+        if store.fastingRecommendation != nil || !store.events.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.standard) {
+                Text("events_and_reminders")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, Spacing.extraSmall)
+
+                VStack(alignment: .leading, spacing: Spacing.none) {
+                    if let recommendation = store.fastingRecommendation {
+                        row(
+                            systemImage: "lightbulb",
+                            tint: .orange,
+                            title: recommendation.reasons.map(\.string).joined(separator: " · "),
+                            subtitle: subtitle(for: recommendation)
                         )
                     }
-                    .textCase(nil)
+                    ForEach(store.events) { event in
+                        if store.fastingRecommendation != nil || event.id != store.events.first?.id {
+                            Divider()
+                        }
+                        row(
+                            systemImage: "moon",
+                            tint: .accentColor,
+                            title: event.event.string,
+                            subtitle: subtitle(for: event)
+                        )
+                    }
                 }
+                .padding(.horizontal, Spacing.large)
+                .card()
             }
-        } footer: {
-            Text(store.dayInfo.hijri)
         }
     }
 
-    private func dayPrayerTimes(_ dayInfo: DayInfo) -> some View {
-        Section {
-            Group {
-                if let imsak = dayInfo.imsak {
-                    prayerTime(
-                        .imsak,
-                        time: imsak,
-                        systemImage: "moon.zzz"
-                    )
-                }
-                prayerTime(
-                    .fajr,
-                    time: dayInfo.fajr,
-                    systemImage: "moon.stars"
-                )
-                prayerTime(
-                    .sunrise,
-                    time: dayInfo.sunrise,
-                    systemImage: "sunrise"
-                )
-                if let eid = dayInfo.eid {
-                    prayerTime(
-                        .eid,
-                        time: eid,
-                        systemImage: "fireworks"
-                    )
-                }
-                prayerTime(
-                    .dhuhr,
-                    time: dayInfo.dhuhr,
-                    systemImage: "sun.max"
-                )
-                prayerTime(
-                    .asr,
-                    time: dayInfo.asr,
-                    systemImage: "sun.min"
-                )
-                prayerTime(
-                    .maghrib,
-                    time: dayInfo.maghrib,
-                    systemImage: "sunset"
-                )
-                prayerTime(
-                    .ishaa,
-                    time: dayInfo.ishaa,
-                    systemImage: "moon"
-                )
+    private func row(systemImage: String, tint: Color, title: String, subtitle: String) -> some View {
+        HStack(spacing: Spacing.medium) {
+            Image(systemName: systemImage)
+                .font(.subheadline)
+                .foregroundStyle(tint)
+                .frame(width: 32, height: 32)
+                .background(tint.opacity(0.12), in: Circle())
+
+            VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
+                Text(title)
+                    .font(.headline)
+                Text(subtitle)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
-            .foregroundStyle(.primary)
-        } header: {
+
+            Spacer(minLength: Spacing.none)
+        }
+        .padding(.vertical, Spacing.medium)
+    }
+
+    /// "1 Ramadan · Today" for today's events, "27 Rajab · in 15 days" for the next one.
+    private func subtitle(for event: DayEvent) -> String {
+        var parts = [event.hijriDayMonth]
+        if event.daysAway > 0 {
+            parts.append(Self.relativeFormatter.localizedString(from: DateComponents(day: event.daysAway)))
+        } else if store.isToday {
+            parts.append(String(localized: "today"))
+        }
+        return parts.joined(separator: " · ")
+    }
+
+    /// "13 Rajab · tomorrow · recommended to fast", or without the "when" for the selected day itself.
+    private func subtitle(for recommendation: FastingRecommendation) -> String {
+        var parts = [recommendation.hijriDayMonth]
+        if recommendation.daysAway > 0 {
+            parts.append(Self.relativeFormatter.localizedString(from: DateComponents(day: recommendation.daysAway)))
+        }
+        parts.append(String(localized: "recommended_to_fast"))
+        return parts.joined(separator: " · ")
+    }
+
+    private static let relativeFormatter: RelativeDateTimeFormatter = {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.dateTimeStyle = .named
+        formatter.unitsStyle = .full
+        formatter.formattingContext = .middleOfSentence
+        return formatter
+    }()
+}
+
+private struct PrayerRowView: View {
+    let row: PrayerRow
+
+    var body: some View {
+        switch row.status {
+        case .upcoming:
+            plain.foregroundStyle(.primary)
+
+        case .past:
+            plain.foregroundStyle(.secondary)
+
+        case let .current(until, progress):
+            VStack(spacing: Spacing.medium) {
+                HStack {
+                    VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
+                        Text(row.prayer.localizedStringKey)
+                            .font(.headline)
+                        Text("now_until \(until.formatted(date: .omitted, time: .shortened))")
+                            .font(.caption)
+                            .foregroundStyle(Color.accentColor)
+                    }
+                    Spacer()
+                    time.font(.headline)
+                }
+                ProgressView(value: min(max(progress, 0), 1))
+                    .tint(Color.accentColor)
+            }
+            // Inset from the card on its own rounded shape; the inner padding keeps the text
+            // aligned with the other rows.
+            .padding(.horizontal, Spacing.standard)
+            .padding(.vertical, Spacing.medium)
+            .background(
+                Color.accentColor.opacity(0.1),
+                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+            )
+            .padding(.horizontal, Spacing.standard)
+
+        case let .next(remaining):
             HStack {
-                Text("timings")
+                VStack(alignment: .leading, spacing: Spacing.extraExtraSmall) {
+                    Text(row.prayer.localizedStringKey)
+                    Text("next_in \(countdown(remaining: remaining))")
+                        .font(.caption)
+                        .monospacedDigit()
+                        .foregroundStyle(Color.accentColor)
+                }
                 Spacer()
-                ShareLink(item: store.shareableText) {
-                    Label("share", systemImage: "square.and.arrow.up")
-                }
-                .textCase(nil)
+                time
             }
-        } footer: {
-            if let note = store.calculationNote {
-                Text(note)
-            }
+            .padding(.horizontal, Spacing.large)
+            .padding(.vertical, Spacing.standard)
         }
     }
 
-    @ViewBuilder
-    private var todaysEvents: some View {
-        if store.dayInfo.islamicEvents.isEmpty {
-            EmptyView()
-        } else {
-            Section {
-                ForEach(store.dayInfo.islamicEvents, id: \.self) { event in
-                    Text(event.string)
-                }
-            } header: {
-                Text("holidays_and_events")
-            }
+    private var plain: some View {
+        HStack {
+            Text(row.prayer.localizedStringKey)
+            Spacer()
+            time
         }
+        .padding(.horizontal, Spacing.large)
+        .padding(.vertical, Spacing.medium)
     }
 
-    @ViewBuilder
-    private func prayerTime(
-        _ prayer: Prayer,
-        time: Date,
-        systemImage: String
-    ) -> some View {
-        Label(prayer.localizedStringKey, systemImage: systemImage)
-            .badge(Text(time, format: .dateTime.hour().minute()))
+    private var time: some View {
+        Text(row.time, format: .dateTime.hour().minute())
+            .monospacedDigit()
+    }
+
+    /// A system countdown to the row's time, like the widget's: "1:37:12", or "37:12" under an
+    /// hour. SwiftUI ticks it every second by itself and it stops at zero.
+    private func countdown(remaining: TimeInterval) -> Text {
+        let start = row.time.addingTimeInterval(-max(remaining, 0))
+        return Text(timerInterval: start...row.time, countsDown: true)
+    }
+}
+
+private extension View {
+    func card() -> some View {
+        background(
+            Color(.secondarySystemGroupedBackground),
+            in: RoundedRectangle(cornerRadius: 20, style: .continuous)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
