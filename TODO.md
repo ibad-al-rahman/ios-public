@@ -67,7 +67,7 @@
 ### Engagement & platform
 - [ ] On-device prayer log / streaks (optional HealthKit mindful minutes)
 - [ ] iPad / Mac layouts (weekly view)
-- [ ] Onboarding: location, calculation method, notification permission in one flow
+- [x] Onboarding: location, calculation method, notification permission in one flow
 
 ### App Store
 - [ ] Automated screenshots via UI tests + fastlane `snapshot`/`frameit` (ar/en, light/dark)

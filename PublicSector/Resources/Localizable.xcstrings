@@ -49,6 +49,22 @@
         }
       }
     },
+    "allow_notifications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح بالإشعارات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Notifications"
+          }
+        }
+      }
+    },
     "android" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -181,6 +197,22 @@
         }
       }
     },
+    "back" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجوع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
     "back_to_this_week" : {
       "localizations" : {
         "ar" : {
@@ -209,6 +241,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to today"
+          }
+        }
+      }
+    },
+    "beirut" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بيروت"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beirut"
           }
         }
       }
@@ -1528,6 +1576,22 @@
     "Get the time of a prayer for a given day." : {
 
     },
+    "get_started" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        }
+      }
+    },
     "help" : {
       "localizations" : {
         "ar" : {
@@ -2096,6 +2160,22 @@
         }
       }
     },
+    "not_now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس الآن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        }
+      }
+    },
     "notification_body_asr" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2275,6 +2355,166 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "onboarding_beirut_subtitle" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقويم دار الفتوى"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dar El Fatwa timetable"
+          }
+        }
+      }
+    },
+    "onboarding_elsewhere" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مكان آخر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somewhere Else"
+          }
+        }
+      }
+    },
+    "onboarding_elsewhere_subtitle" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحسب بحسب موقعك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculated for your location"
+          }
+        }
+      }
+    },
+    "onboarding_location_message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تختلف مواقيت الصلاة بحسب مكانك. يمكنك تغيير ذلك لاحقًا من الإعدادات."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer times depend on where you are. You can change this later in Settings."
+          }
+        }
+      }
+    },
+    "onboarding_location_title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقعك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Location"
+          }
+        }
+      }
+    },
+    "onboarding_notifications_footer" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكنك تغيير هذه الخيارات وأوقات تذكير الأذكار لاحقًا من الإعدادات."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change these, and the adhkar reminder times, later in Settings."
+          }
+        }
+      }
+    },
+    "onboarding_notifications_message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلقَّ إشعارًا عند دخول وقت كل صلاة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get a notification when each prayer time comes in."
+          }
+        }
+      }
+    },
+    "onboarding_notifications_title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنبيهات الصلاة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer Reminders"
+          }
+        }
+      }
+    },
+    "onboarding_welcome_message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لنضبط مواقيت الصلاة والتنبيهات. لن يستغرق ذلك سوى دقيقة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's set up your prayer times and reminders. It only takes a minute."
+          }
+        }
+      }
+    },
+    "onboarding_welcome_title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أهلًا بك في عباد الرحمن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to Ibad Al-Rahman"
           }
         }
       }

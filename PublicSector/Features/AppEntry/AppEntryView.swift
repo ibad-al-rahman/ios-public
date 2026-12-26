@@ -41,6 +41,14 @@ struct AppEntryView: View {
             ) {
                 ForceUpdateView(store: scopedStore)
             }
+
+        case .onboarding:
+            if let scopedStore = store.scope(
+                state: \.onboarding,
+                action: \.onboarding
+            ) {
+                OnboardingView(store: scopedStore)
+            }
         }
     }
 }
