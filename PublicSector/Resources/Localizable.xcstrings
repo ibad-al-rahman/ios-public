@@ -182,12 +182,11 @@
       }
     },
     "back_to_today" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الانتقال إلى اليوم"
+            "value" : "العودة لليوم"
           }
         },
         "en" : {
