@@ -44,3 +44,12 @@ extension SharedKey where Self == FileStorageKey<Settings.SelectedLocation?> {
         fileStorage(.documentsDirectory.appending(path: "selectedLocation.json"))
     }
 }
+
+extension SharedKey where Self == FileStorageKey<[PinnableTab]>.Default {
+    static var pinnedTabs: Self {
+        Self[
+            .fileStorage(.documentsDirectory.appending(path: "pinnedTabs.json")),
+            default: PinnableTab.defaultPinned
+        ]
+    }
+}

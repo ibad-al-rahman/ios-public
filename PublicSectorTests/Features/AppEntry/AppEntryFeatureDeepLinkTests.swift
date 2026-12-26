@@ -27,7 +27,7 @@ struct AppEntryFeatureDeepLinkTests {
         await store.receive(\.app.reducer.deepLink) {
             $0 = .app({
                 var appState = AppFeature.State()
-                appState.selectedTab = .adhkar
+                appState.selectedTab = .pinned(.adhkar)
                 appState.adhkar.destination = .tour(AdhkarTourFeature.State(collection: .morning))
                 return appState
             }())

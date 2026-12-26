@@ -6,7 +6,6 @@
 //
 
 import ComposableArchitecture
-import IbadRemoteConfig
 import SwiftUI
 
 struct AppView: View {
@@ -29,11 +28,15 @@ struct AppView: View {
     var content: some View {
         TabView(selection: $store.selectedTab) {
             prayerTimesScreen
+            ForEach(store.pinnedTabs) { tab in
+                NavigationStack { pinnedScreen(tab) }
+                    .tabItem {
+                        Label(tab.titleKey, systemImage: tab.systemImage)
+                    }
+                    .tag(AppFeature.Tab.pinned(tab))
+                    .featureFlagged(tab)
+            }
             toolsScreen
-                .featureFlagged(oneOf: .eventsScreen, .qiblaScreen, .fastingLogScreen)
-            adhkarScreen
-                .featureFlagged(.adhkarScreen)
-            settingsScreen
         }
     }
 
@@ -60,38 +63,26 @@ struct AppView: View {
         .tabItem {
             Label(
                 AppFeature.Tab.tools.localizedStringKey,
-                systemImage: "square.grid.2x2"
+                systemImage: "ellipsis"
             )
         }
         .tag(AppFeature.Tab.tools)
     }
 
-    var adhkarScreen: some View {
-        AdhkarView(store: store.scope(
-            state: \.adhkar,
-            action: \.dependent.adhkar
-        ))
-        .tabItem {
-            Label(
-                AppFeature.Tab.adhkar.localizedStringKey,
-                systemImage: "book.pages"
-            )
+    @ViewBuilder
+    private func pinnedScreen(_ tab: PinnableTab) -> some View {
+        switch tab {
+        case .adhkar:
+            AdhkarView(store: store.scope(state: \.adhkar, action: \.dependent.adhkar))
+        case .settings:
+            SettingsView(store: store.scope(state: \.settings, action: \.dependent.settings))
+        case .events:
+            EventsView(store: store.scope(state: \.events, action: \.dependent.events))
+        case .qibla:
+            QiblaView(store: store.scope(state: \.qibla, action: \.dependent.qibla))
+        case .fastingLog:
+            FastingLogView(store: store.scope(state: \.fastingLog, action: \.dependent.fastingLog))
         }
-        .tag(AppFeature.Tab.adhkar)
-    }
-
-    var settingsScreen: some View {
-        SettingsView(store: store.scope(
-            state: \.settings,
-            action: \.dependent.settings
-        ))
-        .tabItem {
-            Label(
-                AppFeature.Tab.settings.localizedStringKey,
-                systemImage: "gear"
-            )
-        }
-        .tag(AppFeature.Tab.settings)
     }
 }
 
@@ -99,9 +90,8 @@ extension AppFeature.Tab {
     var localizedStringKey: LocalizedStringKey {
         switch self {
         case .prayerTimes: "prayer_times"
-        case .tools: "tools"
-        case .settings: "settings"
-        case .adhkar: "adhkar"
+        case let .pinned(tab): tab.titleKey
+        case .tools: "more"
         }
     }
 }
