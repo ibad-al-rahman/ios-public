@@ -19,7 +19,7 @@ struct ToolsView: View {
                     .onTapGesture { store.send(.onTapEvents) }
                     .featureFlagged(.eventsScreen)
 
-                NavigationRowView("qibla", systemName: "location.north.circle")
+                NavigationRowView("qibla", systemName: Self.qiblaSymbol)
                     .onTapGesture { store.send(.onTapQibla) }
                     .featureFlagged(.qiblaScreen)
 
@@ -51,6 +51,14 @@ struct ToolsView: View {
             .navigationTitle("tools")
         }
         .onAppear { store.send(.onAppear) }
+    }
+
+    /// `mecca` ships with iOS 18; earlier versions fall back to a compass direction.
+    private static var qiblaSymbol: String {
+        if #available(iOS 18, *) {
+            return "mecca"
+        }
+        return "location.north.circle"
     }
 }
 
