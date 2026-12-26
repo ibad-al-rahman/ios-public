@@ -142,8 +142,10 @@ struct DailyPrayerTimesView: View {
                         row(
                             systemImage: "lightbulb",
                             tint: .orange,
-                            title: recommendation.reasons.map(\.string).joined(separator: " · "),
-                            subtitle: subtitle(for: recommendation)
+                            title: String(localized: "recommended_fast"),
+                            subtitle: [recommendation.dayDescription, store.fastingMakeUpReminder?.string]
+                                .compactMap { $0 }
+                                .joined(separator: " ")
                         )
                     }
                     ForEach(store.events) { event in
@@ -193,16 +195,6 @@ struct DailyPrayerTimesView: View {
         } else if store.isToday {
             parts.append(String(localized: "today"))
         }
-        return parts.joined(separator: " · ")
-    }
-
-    /// "13 Rajab · tomorrow · recommended to fast", or without the "when" for the selected day itself.
-    private func subtitle(for recommendation: FastingRecommendation) -> String {
-        var parts = [recommendation.hijriDayMonth]
-        if recommendation.daysAway > 0 {
-            parts.append(Self.relativeFormatter.localizedString(from: DateComponents(day: recommendation.daysAway)))
-        }
-        parts.append(String(localized: "recommended_to_fast"))
         return parts.joined(separator: " · ")
     }
 

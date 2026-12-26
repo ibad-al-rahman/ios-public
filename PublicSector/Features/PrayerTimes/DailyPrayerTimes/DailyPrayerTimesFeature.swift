@@ -52,6 +52,8 @@ struct DailyPrayerTimesFeature {
         /// For today, the next day it's recommended to fast; for any other date, that date if
         /// it's recommended.
         var fastingRecommendation: FastingRecommendation?
+        /// Ramadan fasts the user still owes, mentioned alongside the recommendation.
+        @SharedReader(.fastingLog) var fastingLog
 
         /// Describes the active calculation: the provider for precomputed times, or method · mazhab
         /// for astronomical ones.
@@ -63,6 +65,10 @@ struct DailyPrayerTimesFeature {
 
         var canResetDate: Bool {
             isToday == false
+        }
+
+        var fastingMakeUpReminder: FastingRecommendation.MakeUpReminder? {
+            fastingRecommendation?.makeUpReminder(missedCount: fastingLog.totalMissedCount)
         }
 
         var prayerRows: [PrayerRow] {

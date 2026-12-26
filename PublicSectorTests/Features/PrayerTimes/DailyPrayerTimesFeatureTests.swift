@@ -337,6 +337,64 @@ struct DailyPrayerTimesFeatureTests {
         #expect(store.state.fastingRecommendation?.daysAway == 0)
     }
 
+    private static func recommendation(_ reasons: [FastingReason], daysAway: Int = 3) -> FastingRecommendation {
+        FastingRecommendation(reasons: reasons, hijriDay: 13, hijriMonthName: "Rajab", daysAway: daysAway)
+    }
+
+    @Test
+    func makeUpReminderIsNilWithNothingOwed() {
+        #expect(Self.recommendation([.monday]).makeUpReminder(missedCount: 0) == nil)
+    }
+
+    @Test
+    func makeUpReminderAvoidsASecondAlsoAfterSeveralReasons() {
+        #expect(Self.recommendation([.monday]).makeUpReminder(missedCount: 3) == .also(missedCount: 3))
+        #expect(Self.recommendation([.whiteDay, .monday]).makeUpReminder(missedCount: 3) == .and(missedCount: 3))
+    }
+
+    @Test
+    func makeUpReminderMentionsRamadanIsNearInShaban() {
+        #expect(Self.recommendation([.shaban]).makeUpReminder(missedCount: 1) == .ramadanIsNear(missedCount: 1))
+        #expect(
+            Self.recommendation([.shaban, .monday]).makeUpReminder(missedCount: 2) == .ramadanIsNear(missedCount: 2)
+        )
+    }
+
+    @Test
+    func makeUpReminderCountsMissedFastsOfEveryYear() {
+        var state = Self.state(now: Self.time(15, 0))
+        state.fastingRecommendation = Self.recommendation([.monday])
+        @Shared(.fastingLog) var log
+        $log.withLock {
+            $0.toggleMissed(day: 3, inYear: 1446)
+            $0.toggleMissed(day: 10, inYear: 1447)
+            $0.toggleMissed(day: 11, inYear: 1447)
+        }
+
+        #expect(state.fastingMakeUpReminder == .also(missedCount: 3))
+
+        state.fastingRecommendation = nil
+        #expect(state.fastingMakeUpReminder == nil)
+    }
+
+    @Test(.enabled(if: Bundle.main.preferredLocalizations.first == "en"))
+    func dayDescriptionReadsAsASentence() {
+        #expect(
+            Self.recommendation([.whiteDay, .monday]).dayDescription
+                == "In 3 days it's 13 Rajab, one of the White Days, and also a Monday."
+        )
+        #expect(Self.recommendation([.thursday], daysAway: 1).dayDescription == "Tomorrow it's 13 Rajab, a Thursday.")
+        #expect(Self.recommendation([.whiteDay], daysAway: 0).dayDescription == "It's 13 Rajab, one of the White Days.")
+        #expect(
+            FastingRecommendation.MakeUpReminder.also(missedCount: 1).string
+                == "You also have 1 missed fast to make up."
+        )
+        #expect(
+            FastingRecommendation.MakeUpReminder.and(missedCount: 3).string
+                == "And you have 3 missed fasts to make up."
+        )
+    }
+
     // MARK: - Date navigation
 
     private func makeStore(

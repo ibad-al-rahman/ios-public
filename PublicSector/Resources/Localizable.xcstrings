@@ -909,6 +909,96 @@
         }
       }
     },
+    "fasting_day_is %@ %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "fasting_day_is_relative %@ %@ %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ يوافق %2$@، %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ it's %2$@, %3$@."
+          }
+        }
+      }
+    },
+    "fasting_days_away %lld" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "بعد %lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "بعد %lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "غدًا"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "بعد %lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "بعد غد"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tomorrow"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "In %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "fasting_fasted" : {
       "localizations" : {
         "ar" : {
@@ -937,6 +1027,180 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fasting log"
+          }
+        }
+      }
+    },
+    "fasting_make_up_also %lld" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء %lld أيام."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء %lld يومًا."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء يوم واحد."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء %lld يوم."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء يومين."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You also have %lld missed fast to make up."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You also have %lld missed fasts to make up."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fasting_make_up_and %lld" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء %lld أيام."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء %lld يومًا."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء يوم واحد."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء %lld يوم."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "وبقي عليك قضاء يومين."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "And you have %lld missed fast to make up."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "And you have %lld missed fasts to make up."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fasting_make_up_ramadan_is_near %lld" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "رمضان قريب، وما زال عليك قضاء %lld أيام."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "رمضان قريب، وما زال عليك قضاء %lld يومًا."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "رمضان قريب، وما زال عليك قضاء يوم واحد."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "رمضان قريب، وما زال عليك قضاء %lld يوم."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "رمضان قريب، وما زال عليك قضاء يومين."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ramadan is near, and you still have %lld missed fast to make up."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ramadan is near, and you still have %lld missed fasts to make up."
+                }
+              }
+            }
           }
         }
       }
@@ -989,23 +1253,23 @@
         }
       }
     },
-    "fasting_reason_ashura" : {
+    "fasting_reason_ashura_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "عاشوراء"
+            "value" : "يوم عاشوراء"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ashura"
+            "value" : "the day of Ashura"
           }
         }
       }
     },
-    "fasting_reason_day_of_arafah" : {
+    "fasting_reason_day_of_arafah_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1016,103 +1280,119 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Day of Arafah"
+            "value" : "the Day of Arafah"
           }
         }
       }
     },
-    "fasting_reason_monday" : {
+    "fasting_reason_monday_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الاثنين"
+            "value" : "يوم اثنين"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monday"
+            "value" : "a Monday"
           }
         }
       }
     },
-    "fasting_reason_shaban" : {
+    "fasting_reason_shaban_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شعبان"
+            "value" : "من شعبان، شهر الإكثار من الصيام"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sha'ban"
+            "value" : "a day of Sha'ban, the month to fast often"
           }
         }
       }
     },
-    "fasting_reason_six_of_shawwal" : {
+    "fasting_reason_six_of_shawwal_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الست من شوال"
+            "value" : "من أيام صيام الست من شوال"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Six days of Shawwal"
+            "value" : "a day to fast the six of Shawwal"
           }
         }
       }
     },
-    "fasting_reason_tasua" : {
+    "fasting_reason_tasua_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تاسوعاء"
+            "value" : "يوم تاسوعاء"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tasu'a"
+            "value" : "the day of Tasu'a"
           }
         }
       }
     },
-    "fasting_reason_thursday" : {
+    "fasting_reason_thursday_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الخميس"
+            "value" : "يوم خميس"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thursday"
+            "value" : "a Thursday"
           }
         }
       }
     },
-    "fasting_reason_white_day" : {
+    "fasting_reason_white_day_phrase" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأيام البيض"
+            "value" : "من الأيام البيض"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "White Day"
+            "value" : "one of the White Days"
+          }
+        }
+      }
+    },
+    "fasting_reasons_and_also %@ %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، وأيضًا %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, and also %2$@"
           }
         }
       }
@@ -2230,18 +2510,18 @@
         }
       }
     },
-    "recommended_to_fast" : {
+    "recommended_fast" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يُستحب صيامه"
+            "value" : "صيام مستحب"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "recommended to fast"
+            "value" : "Recommended fast"
           }
         }
       }
