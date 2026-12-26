@@ -74,12 +74,16 @@ struct AppView: View {
         switch tab {
         case .adhkar:
             AdhkarView(store: store.scope(state: \.adhkar, action: \.dependent.adhkar))
+
         case .settings:
             SettingsView(store: store.scope(state: \.settings, action: \.dependent.settings))
+
         case .events:
             EventsView(store: store.scope(state: \.events, action: \.dependent.events))
+
         case .qibla:
             QiblaView(store: store.scope(state: \.qibla, action: \.dependent.qibla))
+
         case .fastingLog:
             FastingLogView(store: store.scope(state: \.fastingLog, action: \.dependent.fastingLog))
         }
