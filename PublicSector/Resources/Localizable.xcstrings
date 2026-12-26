@@ -1,6 +1,22 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "add_to_tab_bar" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة إلى شريط التبويب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to Tab Bar"
+          }
+        }
+      }
+    },
     "adhkar" : {
       "localizations" : {
         "ar" : {
@@ -469,6 +485,22 @@
         }
       }
     },
+    "customize_tabs" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تخصيص التبويبات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Customize Tabs"
+          }
+        }
+      }
+    },
     "daily" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -694,6 +726,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Download the Ibad Al-Rahman app today"
+          }
+        }
+      }
+    },
+    "edit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
           }
         }
       }
@@ -1936,6 +1984,22 @@
         }
       }
     },
+    "more" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزيد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        }
+      }
+    },
     "morning_adhkar" : {
       "localizations" : {
         "ar" : {
@@ -2526,6 +2590,22 @@
         }
       }
     },
+    "remove_from_tab_bar" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة من شريط التبويب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Tab Bar"
+          }
+        }
+      }
+    },
     "search_events_holidays" : {
       "localizations" : {
         "ar" : {
@@ -2707,6 +2787,38 @@
         }
       }
     },
+    "tab_bar" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شريط التبويب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab Bar"
+          }
+        }
+      }
+    },
+    "tab_bar_limit %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن إضافة %lld شاشات كحد أقصى إلى شريط التبويب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to %lld screens can be in the tab bar."
+          }
+        }
+      }
+    },
     "test_notification_body" : {
       "localizations" : {
         "ar" : {
@@ -2817,22 +2929,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Today"
-          }
-        }
-      }
-    },
-    "tools" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الأدوات"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tools"
           }
         }
       }

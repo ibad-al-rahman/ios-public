@@ -17,22 +17,25 @@ struct AppFeature {
     @Dependency(\.miqatService) private var miqatService
     @Dependency(\.currentLocation) private var currentLocation
 
-    enum Tab {
+    enum Tab: Hashable {
         case prayerTimes
+        case pinned(PinnableTab)
         case tools
-        case settings
-        case adhkar
     }
 
     @ObservableState
     struct State: Equatable {
         @SharedReader(.appearance) var appearance = .system
+        @SharedReader(.pinnedTabs) var pinnedTabs
 
         var selectedTab: Tab = .prayerTimes
         var prayerTimes = PrayerTimesFeature.State()
         var tools = ToolsFeature.State()
         var settings = SettingsFeature.State()
         var adhkar = AdhkarFeature.State()
+        var events = EventsFeature.State()
+        var qibla = QiblaFeature.State()
+        var fastingLog = FastingLogFeature.State()
     }
 
     enum Action: BaseAction, BindableAction {
@@ -59,6 +62,9 @@ struct AppFeature {
             case tools(ToolsFeature.Action)
             case settings(SettingsFeature.Action)
             case adhkar(AdhkarFeature.Action)
+            case events(EventsFeature.Action)
+            case qibla(QiblaFeature.Action)
+            case fastingLog(FastingLogFeature.Action)
         }
     }
 
@@ -89,8 +95,16 @@ struct AppFeature {
                 return syncCurrentLocation()
 
             case let .reducer(.deepLink(.adhkar(.collection(collection)))):
-                state.selectedTab = .adhkar
-                state.adhkar.destination = .tour(AdhkarTourFeature.State(collection: collection))
+                let tour = AdhkarFeature.Destination.State.tour(AdhkarTourFeature.State(collection: collection))
+                if state.pinnedTabs.contains(.adhkar) {
+                    state.selectedTab = .pinned(.adhkar)
+                    state.adhkar.destination = tour
+                } else {
+                    var adhkar = AdhkarFeature.State()
+                    adhkar.destination = tour
+                    state.selectedTab = .tools
+                    state.tools.destination = .adhkar(adhkar)
+                }
                 return .none
 
             case .reducer(.deepLink(.prayerTimes)):
@@ -112,6 +126,15 @@ struct AppFeature {
         }
         Scope(state: \.adhkar, action: \.dependent.adhkar) {
             AdhkarFeature()
+        }
+        Scope(state: \.events, action: \.dependent.events) {
+            EventsFeature()
+        }
+        Scope(state: \.qibla, action: \.dependent.qibla) {
+            QiblaFeature()
+        }
+        Scope(state: \.fastingLog, action: \.dependent.fastingLog) {
+            FastingLogFeature()
         }
     }
 

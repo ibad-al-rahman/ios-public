@@ -6,7 +6,6 @@
 //
 
 import ComposableArchitecture
-import IbadRemoteConfig
 import SwiftUI
 
 struct ToolsView: View {
@@ -15,18 +14,31 @@ struct ToolsView: View {
     var body: some View {
         NavigationStack {
             List {
-                NavigationRowView("events", systemName: "calendar.badge.clock")
-                    .onTapGesture { store.send(.onTapEvents) }
-                    .featureFlagged(.eventsScreen)
-
-                NavigationRowView("qibla", systemName: Self.qiblaSymbol)
-                    .onTapGesture { store.send(.onTapQibla) }
-                    .featureFlagged(.qiblaScreen)
-
-                NavigationRowView("fasting_log", systemName: "moon.stars")
-                    .onTapGesture { store.send(.onTapFastingLog) }
-                    .featureFlagged(.fastingLogScreen)
+                ForEach(store.unpinnedTabs) { tab in
+                    NavigationRowView(tab.titleKey, systemName: tab.systemImage)
+                        .onTapGesture { store.send(.onTap(tab)) }
+                        .featureFlagged(tab)
+                }
             }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("edit") { store.send(.onTapEdit) }
+                }
+            }
+            .navigationDestination(
+                item: $store.scope(
+                    state: \.destination?.adhkar,
+                    action: \.dependent.destination.adhkar
+                ),
+                destination: { AdhkarView(store: $0) }
+            )
+            .navigationDestination(
+                item: $store.scope(
+                    state: \.destination?.settings,
+                    action: \.dependent.destination.settings
+                ),
+                destination: { SettingsView(store: $0) }
+            )
             .navigationDestination(
                 item: $store.scope(
                     state: \.destination?.events,
@@ -48,17 +60,16 @@ struct ToolsView: View {
                 ),
                 destination: { FastingLogView(store: $0) }
             )
-            .navigationTitle("tools")
+            .sheet(
+                item: $store.scope(
+                    state: \.destination?.tabBarCustomization,
+                    action: \.dependent.destination.tabBarCustomization
+                ),
+                content: { TabBarCustomizationView(store: $0) }
+            )
+            .navigationBarTitleDisplayMode(.inline)
         }
         .onAppear { store.send(.onAppear) }
-    }
-
-    /// `mecca` ships with iOS 18; earlier versions fall back to a compass direction.
-    private static var qiblaSymbol: String {
-        if #available(iOS 18, *) {
-            return "mecca"
-        }
-        return "location.north.circle"
     }
 }
 
