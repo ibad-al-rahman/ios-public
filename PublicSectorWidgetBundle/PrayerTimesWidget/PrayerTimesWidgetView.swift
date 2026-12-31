@@ -27,6 +27,9 @@ struct PrayerTimesWidgetView: View {
         case .systemMedium:
             mediumContent
 
+        case .systemLarge:
+            largeContent
+
         case .accessoryRectangular:
             accessoryRectangularContent
 
@@ -35,71 +38,66 @@ struct PrayerTimesWidgetView: View {
         }
     }
 
+    // MARK: - Small
+
+    /// The right side of the medium widget on its own; the left side is the "Next prayer" widget.
     private var smallContent: some View {
-        ZStack {
-            logo
-            prayerTimes
-        }
+        WidgetPrayerList(store: store)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    private var dateAndUpcoming: some View {
-        ZStack {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center) {
-                    VStack {
-                        Text(store.prayerTimes.hijriDay)
-                        Text(store.prayerTimes.hijriMonth)
-                        Text(store.prayerTimes.hijriYear)
-                    }
-
-                    Spacer()
-
-                    VStack {
-                        Text(store.prayerTimes.gregorianDay)
-                        Text(store.prayerTimes.gregorianMonth)
-                        Text(store.prayerTimes.gregorianYear)
-                    }
-                }
-                .font(.caption)
-                .bold()
-
-                Spacer()
-
-                HStack(spacing: 0) {
-                    Text(store.upcomingPrayer.localizedStringKey)
-                        .bold()
-                    Text(verbatim: " ")
-                    Text("after_label")
-                }
-
-                Text(store.upcomingPrayerDate, style: .timer)
-                    .bold()
-                    .monospacedDigit()
-            }
-        }
-    }
-
-    private var prayerTimes: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            prayerTime(.fajr, time: store.prayerTimes.fajr)
-            prayerTime(.sunrise, time: store.prayerTimes.sunrise)
-            prayerTime(.dhuhr, time: store.prayerTimes.dhuhr)
-            prayerTime(.asr, time: store.prayerTimes.asr)
-            prayerTime(.maghrib, time: store.prayerTimes.maghrib)
-            prayerTime(.ishaa, time: store.prayerTimes.ishaa)
-        }
-    }
+    // MARK: - Medium
 
     private var mediumContent: some View {
-        HStack {
-            ZStack {
-                logo
-                dateAndUpcoming
-            }
+        HStack(spacing: 12) {
+            WidgetDateAndNextPrayer(store: store)
+
             Divider()
-            prayerTimes
+
+            WidgetPrayerList(store: store)
+                .frame(maxWidth: .infinity)
         }
     }
+
+    // MARK: - Large
+
+    private var largeContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: store.prayerTimes.hijri)
+                        .font(.subheadline.bold())
+                    Text(store.date, format: .dateTime.weekday(.wide).day().month(.wide).year())
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                .lineLimit(1)
+
+                Spacer(minLength: 8)
+
+                VStack(alignment: .trailing, spacing: 0) {
+                    WidgetNextPrayerLabel(prayer: store.upcomingPrayer)
+                    WidgetCountdown(date: store.upcomingPrayerDate, font: .headline)
+                        .multilineTextAlignment(.trailing)
+                }
+            }
+
+            WidgetPrayerList(store: store, font: .footnote, rowPadding: 3)
+
+            if !store.reminders.isEmpty {
+                Divider()
+
+                // Two rows are all that fit under the prayer list.
+                ForEach(store.reminders.prefix(2)) { reminder in
+                    WidgetReminderRow(reminder: reminder)
+                }
+            }
+
+            Spacer(minLength: 0)
+        }
+    }
+
+    // MARK: - Lock screen
 
     private var accessoryRectangularContent: some View {
         HStack {
@@ -122,30 +120,6 @@ struct PrayerTimesWidgetView: View {
                         .monospacedDigit()
                 }
             }
-        }
-    }
-
-    private var logo: some View {
-        Image("Logo")
-            .resizable()
-            .scaledToFit()
-            .opacity(0.15)
-    }
-
-    @ViewBuilder
-    private func prayerTime(_ prayer: Prayer, time: Date) -> some View {
-        HStack {
-            Text(prayer.localizedStringKey).font(.caption2)
-            Spacer()
-            Text(time, format: .dateTime.hour().minute()).font(.caption2)
-        }
-        .padding(2)
-        .padding(.horizontal, 8)
-        .if(store.currentPrayer == prayer) {
-            $0
-                .background(Capsule().fill(.accent))
-                .foregroundStyle(.background)
-                .bold()
         }
     }
 }

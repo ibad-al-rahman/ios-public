@@ -67,7 +67,7 @@ struct PrayerTimesWidget: Widget {
                     initialState: WidgetFeature.State(date: entry.date),
                     reducer: WidgetFeature.init
                 ))
-                .containerBackground(.fill.tertiary, for: .widget)
+                .containerBackground(.background, for: .widget)
             } else {
                 PrayerTimesWidgetView(store: Store(
                     initialState: WidgetFeature.State(date: entry.date),
@@ -79,11 +79,23 @@ struct PrayerTimesWidget: Widget {
         }
         .configurationDisplayName("prayer_times")
         .description("view_prayer_times")
-        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular])
     }
 }
 
+#Preview(as: .systemSmall) {
+    PrayerTimesWidget()
+} timeline: {
+    PrayerTimeEntry(date: .now)
+}
+
 #Preview(as: .systemMedium) {
+    PrayerTimesWidget()
+} timeline: {
+    PrayerTimeEntry(date: .now)
+}
+
+#Preview(as: .systemLarge) {
     PrayerTimesWidget()
 } timeline: {
     PrayerTimeEntry(date: .now)

@@ -28,6 +28,11 @@ struct DayPrayerTimes: Equatable, Identifiable {
     var maghrib: Date
     var ishaa: Date
 
+    /// "12 Rajab 1448".
+    var hijri: String {
+        "\(hijriDay) \(hijriMonth) \(hijriYear)"
+    }
+
     var sorted: [Date] {
         [fajr, sunrise, dhuhr, asr, maghrib, ishaa]
     }

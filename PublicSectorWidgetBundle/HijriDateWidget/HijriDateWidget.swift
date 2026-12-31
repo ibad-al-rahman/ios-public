@@ -67,7 +67,7 @@ struct HijriDateWidget: Widget {
                     initialState: WidgetFeature.State(date: entry.date),
                     reducer: WidgetFeature.init
                 ))
-                .containerBackground(.fill.tertiary, for: .widget)
+                .containerBackground(.background, for: .widget)
             } else {
                 HijriDateWidgetView(store: Store(
                     initialState: WidgetFeature.State(date: entry.date),
