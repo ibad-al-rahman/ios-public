@@ -25,6 +25,8 @@ struct WidgetPrayerList: View {
             row(.ishaa, time: store.prayerTimes.ishaa)
         }
         .font(font)
+        // Reach into the widget's margins so names and times have more room between them.
+        .padding(.horizontal, -6)
     }
 
     @ViewBuilder
@@ -51,39 +53,50 @@ struct WidgetPrayerList: View {
     }
 }
 
-/// A band with pointed, ogee-curved ends, like the cartouches of Arabic ornament.
+/// A band whose ends are the design's cartouche cap: three stepped lobes leading to a point.
 struct WidgetCartouche: Shape {
-    func path(in rect: CGRect) -> Path {
-        // How far each end reaches in from its tip.
-        let depth = min(rect.height * 0.45, rect.width / 4)
-        let midY = rect.midY
+    /// The size of the cap's drawing, as exported from the design.
+    private static let capSize = CGSize(width: 59.81, height: 87.184)
 
+    func path(in rect: CGRect) -> Path {
+        let scaleY = rect.height / Self.capSize.height
+        // Keep the proportions, unless the band is too short for two full caps.
+        let scaleX = min(scaleY, rect.width / 2 / Self.capSize.width)
+        let capWidth = Self.capSize.width * scaleX
+
+        let right = Self.cap().applying(CGAffineTransform(
+            a: scaleX, b: 0, c: 0, d: scaleY,
+            tx: rect.maxX - capWidth, ty: rect.minY
+        ))
+        // The same cap flipped to point left.
+        let left = Self.cap().applying(CGAffineTransform(
+            a: -scaleX, b: 0, c: 0, d: scaleY,
+            tx: rect.minX + capWidth, ty: rect.minY
+        ))
+        // Overlap the caps slightly so no seam shows where they meet the body.
+        let body = Path(CGRect(
+            x: rect.minX + capWidth - 0.5,
+            y: rect.minY,
+            width: max(rect.width - capWidth * 2 + 1, 0),
+            height: rect.height
+        ))
+        return body.union(right).union(left)
+    }
+
+    /// The right-hand cap from the design's SVG, in its own coordinates: flat side at x = 0,
+    /// point at x = 59.81. The SVG's near-vertical flat side is closed as a straight line.
+    private static func cap() -> Path {
         var path = Path()
-        path.move(to: CGPoint(x: rect.minX + depth, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX - depth, y: rect.minY))
-        // Each quarter is an S-curve: it leaves the edge level, swells outwards, then sweeps
-        // in to meet its mirror at the tip.
-        path.addCurve(
-            to: CGPoint(x: rect.maxX, y: midY),
-            control1: CGPoint(x: rect.maxX - depth * 0.2, y: rect.minY),
-            control2: CGPoint(x: rect.maxX - depth * 0.7, y: midY)
-        )
-        path.addCurve(
-            to: CGPoint(x: rect.maxX - depth, y: rect.maxY),
-            control1: CGPoint(x: rect.maxX - depth * 0.7, y: midY),
-            control2: CGPoint(x: rect.maxX - depth * 0.2, y: rect.maxY)
-        )
-        path.addLine(to: CGPoint(x: rect.minX + depth, y: rect.maxY))
-        path.addCurve(
-            to: CGPoint(x: rect.minX, y: midY),
-            control1: CGPoint(x: rect.minX + depth * 0.2, y: rect.maxY),
-            control2: CGPoint(x: rect.minX + depth * 0.7, y: midY)
-        )
-        path.addCurve(
-            to: CGPoint(x: rect.minX + depth, y: rect.minY),
-            control1: CGPoint(x: rect.minX + depth * 0.7, y: midY),
-            control2: CGPoint(x: rect.minX + depth * 0.2, y: rect.minY)
-        )
+        path.move(to: CGPoint(x: 0.01, y: 0.027))
+        path.addCurve(to: CGPoint(x: 16.83, y: 11.431), control1: CGPoint(x: 0.01, y: 0.027), control2: CGPoint(x: 12.869, y: -1.12))
+        path.addCurve(to: CGPoint(x: 33.476, y: 25.919), control1: CGPoint(x: 16.83, y: 11.431), control2: CGPoint(x: 31.714, y: 10.461))
+        path.addCurve(to: CGPoint(x: 45.85, y: 32.084), control1: CGPoint(x: 33.476, y: 25.919), control2: CGPoint(x: 43.032, y: 25.655))
+        path.addCurve(to: CGPoint(x: 59.81, y: 43.603), control1: CGPoint(x: 49.676, y: 40.811), control2: CGPoint(x: 57.256, y: 43.603))
+        path.addLine(to: CGPoint(x: 59.81, y: 43.606))
+        path.addCurve(to: CGPoint(x: 45.85, y: 55.126), control1: CGPoint(x: 57.256, y: 43.606), control2: CGPoint(x: 49.676, y: 46.397))
+        path.addCurve(to: CGPoint(x: 33.476, y: 61.291), control1: CGPoint(x: 43.032, y: 61.555), control2: CGPoint(x: 33.476, y: 61.291))
+        path.addCurve(to: CGPoint(x: 16.83, y: 75.779), control1: CGPoint(x: 31.715, y: 76.747), control2: CGPoint(x: 16.83, y: 75.779))
+        path.addCurve(to: CGPoint(x: 0.01, y: 87.184), control1: CGPoint(x: 12.87, y: 88.328), control2: CGPoint(x: 0.01, y: 87.184))
         path.closeSubpath()
         return path
     }
